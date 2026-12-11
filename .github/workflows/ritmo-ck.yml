@@ -1,0 +1,27 @@
+name: Ritmo do CK
+on:
+  push:
+    branches: [codex/ck-ritmo]
+permissions:
+  contents: read
+jobs:
+  luta:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            chars/ck
+            chars/hazaki
+            ferramentas/robo
+            motif/nazafight
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y xvfb xauth libgl1-mesa-dri libopenal1 libglfw3 libasound2 libdecor-0-0
+      - run: python3 ferramentas/vantagem.py ck --estados 200,210,215,230,240,245,400,410,430,440,260 --json resultado/medida.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vantagem
+          path: resultado/
+      - run: python3 ferramentas/testar_pengaro.py --linux --lutador ck
