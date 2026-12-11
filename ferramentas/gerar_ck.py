@@ -1214,6 +1214,8 @@ def main():
     ck_aereo.aplicar(SAIDA)
     import ck_audio_aereo
     ck_audio_aereo.atualizar(SAIDA)
+    import ritmo_ck
+    ritmo_ck.aplicar(SAIDA)
     print(f"{len(s.lista)} sprites, {len(a.acoes)} ações em {SAIDA}")
 
 
