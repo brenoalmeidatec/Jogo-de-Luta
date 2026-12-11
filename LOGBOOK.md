@@ -3309,3 +3309,12 @@ Os três saltos partem da flexão do kit. CK recolhe os joelhos no ar e estende 
 No IKEMEN GO, os saltos vertical, para a frente e para trás alcançaram a altura de 84,4 unidades. Os golpes 600, 601, 610, 611 e 650 acertaram Hazak por 75, 99, 94, 110 e 100 de dano, respectivamente. CK pousou e recuperou o controle nas oito sequências. O WAV reúne os doze efeitos sintetizados do banco do personagem, com saída do chão, passagem de ar, impacto e aterrissagem. O maior pico verdadeiro medido foi de −1,67 dBTP com sobreamostragem de 4×.
 
 [Revés antes e depois](docs/boneco-pecas/ck/redesenho/ck-reves.gif) · [Saltos e golpes no motor](docs/boneco-pecas/ck/redesenho/ck-aereo.gif) · [Amostra dos sons](docs/boneco-pecas/ck/redesenho/ck-aereo-sons.wav) · [Execução no IKEMEN](https://github.com/brenoalmeidatec/Jogo-de-Luta/actions/runs/45881691742)
+
+## 2026-12-11 — Modelo de personagem a partir do KOF 2002 (Claude, thread do Breno)
+
+**Pedido:** entender como o KOF monta os lutadores e como as animações fluem, para fazer igual nos nossos (sem usar
+personagem nem arte da SNK).
+
+**Feito:** `docs/modelo-de-personagem.md` (princípios do KOF com fontes públicas, medida dos 6, modelo de golpe e lista
+de animações, plano de conversão em 3 fases) e `ferramentas/modelo_personagem.py`, que mede cada lutador contra o
+modelo lendo só `.air` e `.cns`. Nenhum lutador foi mexido. A fase B (tempo dos golpes) espera o ok do Breno.
