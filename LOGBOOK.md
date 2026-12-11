@@ -3318,3 +3318,15 @@ personagem nem arte da SNK).
 **Feito:** `docs/modelo-de-personagem.md` (princípios do KOF com fontes públicas, medida dos 6, modelo de golpe e lista
 de animações, plano de conversão em 3 fases) e `ferramentas/modelo_personagem.py`, que mede cada lutador contra o
 modelo lendo só `.air` e `.cns`. Nenhum lutador foi mexido. A fase B (tempo dos golpes) espera o ok do Breno.
+
+## 2026-12-11 - CK, primeiro lote de ritmo (#53)
+
+Branch codex/ck-ritmo, base 00ae68e. O gerador aplica ritmo_ck depois das pecas.
+Os 12 ataques do modelo passam. Rolamento 48 -> 28 ticks, levantar 28 -> 26.
+Motor CK x Hazak, execucoes 48900106620 e 48900434400. Os quatro fracos ficam
++3/+1 em acerto/defesa, fortes perto +2/-1, longe 0/-3, 410 -1/-3, rasteira
+derruba/-5 e afastar derruba/+1. Robo de combate 226/226. Comparacao de poses
+em camera lenta e grafico em docs/ritmo-ck. O GIF usa AIR/SFF em eixo fixo.
+A regua SFF acusa os mesmos 30 alertas nos dois AIR, fora das acoes editadas.
+Faltam revisar esses alertas, corrida, recuo, defesas, reacoes no ar, saltos,
+video no motor e teste humano. Sem publicacao deste lote na mugen por enquanto.
