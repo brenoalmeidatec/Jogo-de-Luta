@@ -179,7 +179,10 @@ passo 6 da regra de criação diz que o tempo não muda. A **C** são animaçõe
 | Hazak | soco forte, chute forte e rasteira (10 a 12) |
 | Gbzin | só o chute forte longe (17) |
 
-### Fase B: tempo (proposta, só com o ok do Breno)
+### Fase B: tempo
+
+> **Decidido** (Breno, 2026-12-11): o jogo segue o tempo do KOF nos 6. Missão com os números finais e os alvos de
+> vantagem: [`missao-alisson-jogar-como-kof.md`](missao-alisson-jogar-como-kof.md).
 
 | O quê | Hoje | Modelo | Quem |
 | --- | --- | --- | --- |
