@@ -3370,3 +3370,21 @@ comeca pelo CK, seguido de Gutto (0:13), Raiclaven (0:28), Pengaro (0:43),
 Gbzin (0:58) e Hazak (1:12). Para os outros cinco a referencia continua sendo 00ae68e.
 Execucoes 48907746577 e 48907800057, 1396 verificacoes de combate aprovadas.
 O ensaio de poses fixa o eixo do lutador. Falta validar deslocamento em partida manual.
+
+### 2026-12-11 | Corpos e auras nas duas formas
+
+[Comparador offline](docs/ritmo-ck/comparar.html) com 87 sequencias de 11 formas, sem efeitos,
+e [captura no IKEMEN](docs/ritmo-ck/formas.mp4) com aura. Os dois lados usam eixo fixo.
+Referencia 38d5e03. O comparador pode ser gerado com ferramentas/comparar_formas.py
+passando as duas pastas chars e o HTML de destino.
+
+A revisao fechou [falhas de transparencia](docs/ritmo-ck/costuras.png) em 916 indices antigos,
+mais 18 variantes novas. O teste de pixels preservou os valores opacos dos originais.
+As reacoes 5020-5022 e 5025-5027 de Gutto, Raiclaven e Pengaro ficam baixas. Corrida,
+recuo, defesa e queda usam poses por forma. O Hazak despertado manteve a aparencia de
+demonio na esquiva. As auras das sequencias revistas acompanham as poses, seis fases por elemento.
+A analise de partes isoladas inclui efeitos, objetos e marcas de impacto. A lista antiga de
+pendencias e historica. Pausas em especiais e deslocamento manual continuam fora deste teste.
+
+Execucao 48911126497 no Linux. Teste de caixas e tempos contra a versao anterior, captura
+das duas formas (apenas a despertada do CK) e 1396 verificacoes de combate aprovadas.
