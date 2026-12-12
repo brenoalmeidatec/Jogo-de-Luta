@@ -552,6 +552,8 @@ def main():
     agachamento_elenco.aplicar("raiclaven", SAIDA)
     import ritmo_elenco
     ritmo_elenco.aplicar("raiclaven", SAIDA)
+    import reacoes_elenco
+    reacoes_elenco.aplicar("raiclaven", SAIDA)
     print(f"{len(s.lista)} sprites, {len(a.acoes)} ações em {SAIDA}")
 
 
