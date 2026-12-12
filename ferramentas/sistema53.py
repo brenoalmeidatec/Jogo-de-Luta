@@ -50,6 +50,71 @@ value = 850
 """
 
 
+PASSO = """
+[Statedef 105]
+type = S
+physics = N
+movetype = I
+anim = 105
+velset = 0,0
+ctrl = 0
+
+[State 105, Saida]
+type = ChangeState
+trigger1 = Time >= 3
+value = 107
+
+[Statedef 107]
+type = A
+physics = N
+movetype = I
+ctrl = 0
+
+[State 107, Passada]
+type = VelSet
+trigger1 = Time = 0
+x = const(velocity.run.back.x)
+y = -3.08
+
+[State 107, Gravidade]
+type = VelAdd
+trigger1 = Time > 0
+y = .44
+
+[State 107, Chao]
+type = ChangeState
+trigger1 = Time >= 15
+value = 106
+
+[Statedef 106]
+type = S
+movetype = I
+physics = N
+velset = 0,0
+ctrl = 0
+
+[State 106, Apoio]
+type = PosSet
+trigger1 = Time = 0
+y = 0
+
+[State 106, Retoma]
+type = ChangeState
+trigger1 = Time >= 3
+value = 0
+ctrl = 1
+"""
+
+
+def deslocamento(cns):
+    if PASSO in cns:
+        return cns
+    assert not re.search(r'(?im)^\[statedef 10[567]\]',cns)
+    antigo = 'ifelse(var(7), -9.3, -8.4), -6.6)'
+    assert antigo in cns
+    return cns.replace(antigo,'ifelse(var(7), -9.3, -6.7), -4.95)') + PASSO
+
+
 def regras(cns):
     if '[Statedef 850]' in cns:
         assert SOLTAR in cns and ESCAPE in cns
@@ -78,7 +143,7 @@ def retrato(ar):
 
 def aplicar(pasta):
     ar = Arquivo(Path(pasta))
-    ar.cns = por_remap(regras(ar.cns), {(9000,0):(9000,2)})
+    ar.cns = por_remap(deslocamento(regras(ar.cns)), {(9000,0):(9000,2)})
     if (9000,2) not in ar.chaves:
         ar.gravar({(9000,2):(retrato(ar),0,0)})
     else:

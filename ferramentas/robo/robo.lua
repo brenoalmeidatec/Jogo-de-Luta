@@ -115,6 +115,56 @@ do
   local function note(fn) acao(function() log("  " .. fn()) end) end
 
 
+  -- Testes comuns aos seis. Injeta o botão da vítima também durante o estado do rival.
+  local outros = ativo
+  ativo = true
+  for _,caso in ipairs({{"comum",800,810,true},{"comando",830,831,false}}) do
+    S("sistema53 agarrao " .. caso[1], function()
+      approach(4)
+      acao(function()
+        c.vida0 = lifeP2()
+        com(1,function() changeState(caso[2]) end)
+      end)
+      need(estadoEm(caso[3]),30,"pegou")
+      press(2,{"holdback","y"},3)
+      if caso[4] then
+        need(function() return st1()==850 and snap(2).st==850 end,10,"ambos escaparam")
+        acao(function() c.dist = snap(1).d end)
+        wait(12)
+        need(function() return snap(1).d>c.dist and lifeP2()==c.vida0 end,2,"separou sem dano")
+      else
+        need(function() return lifeP2()<c.vida0 end,160,"comando nao quebra")
+      end
+    end)
+  end
+  S("sistema53 guarda",function()
+    approach(15)
+    press(2,{"holdback","defende"},70)
+    acao(function() com(2,function() setGuardPoints(1) end) end)
+    press(1,{"x"},2)
+    need(function() return com(2,function() return guardBreak() end) end,55,"quebra por defesa")
+    need(function() return com(2,function() return not guardBreak() and guardPoints()>0 end) end,90,"recuperou")
+  end)
+  for _,caso in ipairs({{"pulo",40,31},{"pulinho",40,23},{"passo",105,15}}) do
+    S("sistema53 " .. caso[1], function()
+      acao(function()
+        if caso[1]=="pulo" then held[1].holdup=clock()+9 end
+        com(1,function() changeState(caso[2]) end)
+        c.inicio=clock()
+      end)
+      local ar = caso[2]==40 and 50 or 107
+      need(estadoEm(ar),12,"subiu")
+      acao(function() c.ar=clock() end)
+      need(function() return st1()~=ar end,55,"pousou")
+      acao(function()
+        log("MEDIDA " .. caso[1] .. " preparo=" .. (c.ar-c.inicio) .. " voo=" .. (clock()-c.ar))
+        c.voo=clock()-c.ar
+      end)
+      need(function() return c.voo==caso[3] end,1,"voo de " .. caso[3])
+    end)
+  end
+  ativo = outros
+
   -- Agarrao segura-e-bate (ferramentas/agarrao_mk.py, todos os lutadores): pega, segura, bate varias vezes com o
   -- oponente reagindo (822/825/826) e arremessa (823 para longe; 824 por cima, segurando para tras).
   local function agarraoMK(tras)

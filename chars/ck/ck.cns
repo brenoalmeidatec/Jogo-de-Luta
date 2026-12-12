@@ -2087,7 +2087,7 @@ var(7) = (command = "superpulo") || (prevstateno = 100)
 type = VelSet
 trigger1 = AnimTime = 0
 x = var(6) * ifelse(var(7), 4.4, 2.8)
-y = ifelse(command = "holdup", ifelse(var(7), -9.3, -8.4), -6.6)
+y = ifelse(command = "holdup", ifelse(var(7), -9.3, -6.7), -4.95)
 
 [State 40, Fim]
 type = ChangeState
@@ -21658,5 +21658,58 @@ x = .72
 [State 850, Voltar]
 type = ChangeState
 trigger1 = Time >= 10
+value = 0
+ctrl = 1
+
+[Statedef 105]
+type = S
+physics = N
+movetype = I
+anim = 105
+velset = 0,0
+ctrl = 0
+
+[State 105, Saida]
+type = ChangeState
+trigger1 = Time >= 3
+value = 107
+
+[Statedef 107]
+type = A
+physics = N
+movetype = I
+ctrl = 0
+
+[State 107, Passada]
+type = VelSet
+trigger1 = Time = 0
+x = const(velocity.run.back.x)
+y = -3.08
+
+[State 107, Gravidade]
+type = VelAdd
+trigger1 = Time > 0
+y = .44
+
+[State 107, Chao]
+type = ChangeState
+trigger1 = Time >= 15
+value = 106
+
+[Statedef 106]
+type = S
+movetype = I
+physics = N
+velset = 0,0
+ctrl = 0
+
+[State 106, Apoio]
+type = PosSet
+trigger1 = Time = 0
+y = 0
+
+[State 106, Retoma]
+type = ChangeState
+trigger1 = Time >= 3
 value = 0
 ctrl = 1

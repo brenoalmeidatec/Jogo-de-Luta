@@ -117,6 +117,14 @@ def preparar(destino, motor, lutador, saida_lua, filtro="", acelera=4):
         arq.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(RAIZ / "chars" / nome / f"{nome}.cmd", arq)
         injetar(arq, nome == "hazaki")
+        # O -1 não roda durante um estado imposto pelo atacante. Simular a entrada
+        # no -2 da cópia de teste, sem alterar a leitura do golpe na distribuição.
+        cns = arq.with_suffix(".cns")
+        if nome == "hazaki" and cns.exists():
+            botoes = "".join(f'[State -2, teste {c}]\ntype = AssertCommand\ntrigger1 = stateno = 820 && map(t_{c}) = 1\nname = "{c}"\nbuffer.time = 1\n\n'
+                             for c in ("holdback", "y"))
+            txt = cns.read_text("utf8").replace("[Statedef -2]\n","[Statedef -2]\n"+botoes,1)
+            cns.write_text(txt,"utf8")
     debug = destino / "external/script/debug.lua"
     debug.parent.mkdir(parents=True, exist_ok=True)
     debug.write_text((motor / "external/script/debug.lua").read_text(encoding="utf-8") + "\n" +

@@ -24,6 +24,7 @@ jobs:
       - run: |
           sudo apt-get update -qq
           sudo apt-get install -y xvfb xauth xdotool libgl1-mesa-dri libopenal1 libglfw3 libasound2 libdecor-0-0
+      - run: NAZA_FILTRO=sistema53 python3 ferramentas/testar_pengaro.py --linux --lutador ${{ matrix.lutador }}
       - uses: actions/checkout@v4
         with:
           ref: a91311c75cb67c6ac7c98136dc7a90031fc9b5cf
