@@ -11441,7 +11441,7 @@ time = 1
 
 [State -2, Zera Despertar na intro]
 type = VarSet
-trigger1 = roundstate < 2
+trigger1 = roundstate < 2 && !map(chefe_final) && !map(breu_secreto)
 var(20) = 0
 
 [State -2, Zera ressaca na intro]
