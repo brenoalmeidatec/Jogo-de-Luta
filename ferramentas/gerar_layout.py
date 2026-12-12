@@ -1678,6 +1678,9 @@ select.bgm = musicas/selecao.ogg
 select.bgm.volume = 100
 select.bgm.loop = 1
 select.bgm.loopstart = {loop_da_musica("motif/nazafight/musicas/selecao.ogg")}
+victory.bgm = musicas/vitoria.ogg
+victory.bgm.volume = 100
+victory.bgm.loop = 0
 
 ; Textos do motor em portugues (ferramentas/textos_ptbr.py; revisao geral 2026-11-14). O .bat (Ajustar-Menus)
 ; ainda injeta done.key nessas secoes.

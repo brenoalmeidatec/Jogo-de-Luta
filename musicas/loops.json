@@ -70,5 +70,11 @@
   "loopstart": 1231552,
   "loopend": 6069248,
   "amostras_por_segundo": 44100
+ },
+ "boss_gbzin_grao_pastor": {
+  "arquivo": "chars/gbzin/despertar.ogg",
+  "loopstart": 0,
+  "loopend": 2940000,
+  "amostras_por_segundo": 44100
  }
 }

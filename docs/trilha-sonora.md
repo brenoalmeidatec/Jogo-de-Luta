@@ -1,6 +1,6 @@
 # Trilha sonora (ligada em 2026-11-14)
 
-As 11 músicas do Suno escolhidas pelo Breno (`musicas/originais/*.m4a`) tocam no jogo em OGG. Regras do Breno: música é
+As faixas escolhidas pelo Breno e as duas composições originais da #55 usam OGG no jogo. Regras do Breno: música é
 por tela e por cenário, nunca por lutador; a do Despertar substitui a do cenário; todo loop sem emenda audível; na
 transformação a do cenário baixa até sumir e só então entra a do boss (issue #33).
 
@@ -11,14 +11,17 @@ transformação a do cenário baixa até sumir e só então entra a do boss (iss
 | lobby | `motif/nazafight/musicas/lobby.ogg` | `system.def` `title.bgm` (título e menus) | 71,1 → 156,6 |
 | selecao | `motif/nazafight/musicas/selecao.ogg` | `system.def` `select.bgm` | 75,4 → 160,8 |
 | cenario_maria_fumaca | `stages/musicas/maria_fumaca.ogg` | `stages/maria_fumaca.def` `[Music]` | 22,3 → 53,4 |
-| cenario_cristo | `stages/musicas/cristo.ogg` | cenário ainda não existe | 35,1 → 170,9 |
-| cenario_praca | `stages/musicas/praca.ogg` | cenário ainda não existe | 36,0 → 153,8 |
-| cenario_passarela | `stages/musicas/passarela.ogg` | cenário ainda não existe | 83,6 → 182,7 |
+| cenario_cristo | `stages/musicas/cristo.ogg` | cenário | 35,1 → 170,9 |
+| cenario_praca | `stages/musicas/praca.ogg` | cenário | 36,0 → 153,8 |
+| cenario_passarela | `stages/musicas/passarela.ogg` | cenário | 83,6 → 182,7 |
 | boss_pengaro_endiabrado | `chars/pengaro/despertar.ogg` | Despertar (Statedef -2) | 14,7 → 40,2 |
 | boss_ck_ratao | `chars/ck/despertar.ogg` | Despertar | 72,3 → 161,5 |
 | boss_gutto_garanhao | `chars/gutto/despertar.ogg` | Despertar | 42,4 → 184,8 |
 | boss_raiclaven_cientista | `chars/raiclaven/despertar.ogg` | Despertar | 54,2 → 161,0 |
-| boss_hazak_diabo_loiro | `chars/hazaki/despertar.ogg` | ainda não: o Hazak não tem Despertar nesta versão | 94,6 → 194,2 |
+| boss_hazak_diabo_loiro | `chars/hazaki/despertar.ogg` | Despertar | 94,6 → 194,2 |
+| cenario_katiara | `stages/musicas/katiara.ogg` | cenário | 27,9 → 137,6 |
+| Grão-Pastor | `chars/gbzin/despertar.ogg` | Despertar | 0 → 66,67 |
+| Vitória | `motif/nazafight/musicas/vitoria.ogg` | tela de vitória | toca uma vez, 4,8 s |
 
 Os arquivos ficam em `chars/`, `motif/` e `stages/` porque o launcher só baixa essas pastas.
 
@@ -52,5 +55,15 @@ Os arquivos ficam em `chars/`, `motif/` e `stages/` porque o launcher só baixa 
 
 ## Em aberto (perguntado ao Breno na #33)
 
-- Katiara e Deus Motoboy (Gbzin) sem música; faixa de vitória/game over.
+- Ouvir a mixagem do Despertar do Gbzin e da tela de vitória no jogo. Game over continua separado.
 - Pengaró (0:55) e Maria Fumaça (1:00) são curtas: se o Breno regravar inteiras, rode o conversor de novo.
+
+## Composições instrumentais da #55
+
+Execute `python -B ferramentas/compor_trilha.py` na raiz com NumPy, SciPy e FFmpeg com libvorbis.
+O gerador sintetiza os instrumentos e renderiza os dois OGG fora do jogo. O tema em ré menor
+tem 40 compassos a 144 BPM. A reverberação e as notas finais continuam no início do arquivo.
+A vinheta universal retoma a frase em ré maior a 150 BPM e termina antes dos 300 tiques da tela.
+O motor usa a música de vitória do motif quando a partida não define uma faixa própria.
+
+Valide a volta com `python -B ferramentas/conferir_loops.py`. A vinheta não entra em loops.json.

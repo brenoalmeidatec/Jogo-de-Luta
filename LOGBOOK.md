@@ -3401,3 +3401,10 @@ Na mugen, sobre a91311c. [Comparações, regras, números e pendências](previas
 - Conferência binária contra a91311c nos seis SFF preservou os 54.943 registros e os dados dos sprites antigos. Cada arquivo ganhou apenas um retrato 9000,2. As animações AIR não mudaram neste lote.
 
 Auditoria complementar da #53 em 12/12. Os 124 alertas do quadro final são os mesmos em a91311c e 802218c. A régua do kit reprovou seis braços e nenhuma perna. A de agachamento reprovou a ação 10410 do Gutto despertado. [Relatórios e método](docs/previas-sistema53/README.md#auditoria-de-arte-da-53). Não houve correção de desenhos neste lote.
+
+## 2026-12-12 — Trilha do Grão-Pastor e da vitória (#33, #55)
+
+Primeira versão instrumental original, gerada por ferramentas/compor_trilha.py, sem Suno ou gravações externas.
+O Despertar do Gbzin usa a chamada existente no CNS e repete 66,67 s. A vitória usa 4,8 s sem repetição no
+system.def e no gerador do layout. As duas mediram -14 LUFS. As 13 emendas passaram em conferir_loops.py.
+No Gbzin a variação foi de 0,3 dB. A reprodução dentro do jogo e a aprovação artística ficam pendentes.
