@@ -4125,6 +4125,8 @@ def main():
     falas_vitoria.aplicar("pengaro", SAIDA)
     import agachamento_elenco
     agachamento_elenco.aplicar("pengaro", SAIDA)
+    import ritmo_elenco
+    ritmo_elenco.aplicar("pengaro", SAIDA)
     print(f"{len(s.lista)} sprites, {len(a.acoes)} ações em {SAIDA}")
     if SEM_FOLHA_BOSS:
         print("Endiabrado sem folha própria (pose emprestada do boss):", " ".join(sorted(SEM_FOLHA_BOSS)))
