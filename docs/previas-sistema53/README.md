@@ -31,3 +31,23 @@ O robô coloca o Hazak próximo do limite para mostrar a quebra com um jab. Nos 
 Validar do menu até a última luta do Arcade, aferir a redução de dano, a resistência à tontura e a armadura do chefe contra ataques consecutivos, revisar as poses pendentes com os kits e entregar os vídeos e gráficos de vantagem da missão. O conceito do Breu precisa da aprovação do Breno antes da produção das peças e golpes novos. O Arcade 3 contra 3 segue a prioridade de lançamento da #53.
 
 Faltam a sequência completa com combo, super de tela cheia e fim de round nos dois lados e a medição no i5 com vídeo integrado. Nenhum resultado de FPS é inferido das capturas.
+
+## Auditoria de arte da #53
+
+O modelo de tempos e contagens passou nos seis, mas há pendências nas imagens. Os relatórios de `regua_sff.py` sobre `a91311c` e sobre esta entrega são idênticos byte a byte. A comparação dos arquivos SFF também confirmou que nenhum desenho existente mudou. As 124 ocorrências são indicações para revisão visual. Algumas podem corresponder a efeitos ou pausas intencionais.
+
+| Lutador | Quase parado | Parte isolada | Mudança de tamanho | Total |
+|---|---:|---:|---:|---:|
+| CK | 0 | 0 | 0 | 0 |
+| Gutto | 29 | 10 | 0 | 39 |
+| Raiclaven | 17 | 13 | 0 | 30 |
+| Pengaró | 2 | 3 | 1 | 6 |
+| Gbzin | 37 | 0 | 6 | 43 |
+| Hazak | 2 | 4 | 0 | 6 |
+| **Total** | **87** | **30** | **7** | **124** |
+
+[Lista de ocorrências por ação e sprite](regua_sff.md)
+
+A [medição das peças de braço, cabeça e tronco](corpo.md) encontrou seis braços traseiros abaixo do limite de espessura. São dois no CK, um no CK despertado, um no Hazak e dois no Raiclaven. O kit original precisa ser comparado à pose composta antes de corrigir a peça. A [régua de pernas](pernas.md) não reprovou nenhuma variante.
+
+O [teste das ações agachadas](agachado.md) reprovou o Gutto despertado na ação 10410. Dois de oito elementos levantam. No terceiro, sprite 49008,5, a altura e o centro sobem pelo menos 46% do caminho até a postura de pé. Os demais casos da tabela são avisos em especiais. Para esta execução a leitura do SFF foi limitada aos sprites usados na guarda, no agachamento e nas ações avaliadas, incluindo o remapeamento das duas formas. As medidas e os limites da régua foram preservados.
