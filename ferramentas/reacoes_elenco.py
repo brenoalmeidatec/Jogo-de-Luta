@@ -108,4 +108,3 @@ if __name__ == "__main__":
     for lutador in ("gutto", "raiclaven", "pengaro", "gbzin", "hazaki"):
         aplicar(lutador, Path(__file__).resolve().parents[1] / "chars" / lutador)
         print(lutador, flush=True)
-

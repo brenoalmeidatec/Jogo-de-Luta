@@ -3340,3 +3340,18 @@ Execução 48903244077 no Linux com anatomia, combate e prévia aprovados.
 Os GIFs golpes e reacoes em docs/ritmo-ck mostram animações em eixo fixo no IKEMEN.
 A luta automatizada roda separadamente. Falta jogar manualmente e avaliar o deslocamento
 e a duração dos saltos no hardware do jogador.
+
+### 2026-12-11 | #53, primeira rodada do elenco
+
+Gutto, Raiclaven, Pengaró, Gbzin e Hazak receberam ajustes de ritmo, defesa e reações.
+Hazak ganhou cotovelada e joelhada de perto. No IKEMEN Linux, os cinco tiveram
++3 no acerto e +1 na defesa dos fracos, fortes em pé de longe em -3 na defesa
+e rasteira em -5 na defesa. Execução 48905859906 com 1.170 verificações de combate
+aprovadas, além das 226 do CK na execução 48903244077.
+
+[Comparativo dos seis](docs/ritmo-ck/elenco.mp4) em câmera lenta com eixo fixo.
+CK 0:00, Gutto 0:16, Raiclaven 0:29, Pengaró 0:42, Gbzin 0:56 e Hazak 1:09.
+A prévia isola as poses. Ainda falta avaliar deslocamento em partida manual.
+A régua de sprites nas ações 200 a 4999 ficou limpa no CK. Nos demais ainda há
+[140 ocorrências para triagem](docs/ritmo-ck/pendencias.md), incluindo efeitos e quadros
+repetidos. Gutto 39, Raiclaven 39, Pengaró 12, Gbzin 44 e Hazak 6.
