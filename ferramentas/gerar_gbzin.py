@@ -1320,6 +1320,9 @@ def main():
     ritmo_elenco.aplicar("gbzin", SAIDA)
     import reacoes_elenco
     reacoes_elenco.aplicar("gbzin", SAIDA)
+    import revisao_corpo, revisao_aura
+    revisao_corpo.aplicar("gbzin", SAIDA)
+    revisao_aura.aplicar(SAIDA)
 
 
 if __name__ == "__main__":

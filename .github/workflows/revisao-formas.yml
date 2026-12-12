@@ -1,0 +1,42 @@
+name: Revisao das formas
+on:
+  push:
+    branches: [codex/revisao-formas]
+permissions:
+  contents: read
+jobs:
+  combate:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        lutador: [ck, gutto, raiclaven, pengaro, gbzin, hazaki]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            chars/${{ matrix.lutador }}
+            chars/hazaki
+            chars/gbzin
+            ferramentas/robo
+            motif/nazafight
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y xvfb xauth xdotool libgl1-mesa-dri libopenal1 libglfw3 libasound2 libdecor-0-0
+      - uses: actions/checkout@v4
+        with:
+          ref: 38d5e03ffedab8857ead616c1119f3f93ed1ae08
+          path: antes
+          sparse-checkout: |
+            chars/${{ matrix.lutador }}
+            chars/hazaki
+            chars/gbzin
+      - run: python3 -m pip install pillow
+      - run: xvfb-run -a -s '-screen 0 1280x720x24' python3 ferramentas/filmar_formas.py antes/chars chars previa ${{ matrix.lutador }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: previa-${{ matrix.lutador }}
+          path: previa/
+      - if: always()
+        run: python3 ferramentas/testar_pengaro.py --linux --lutador ${{ matrix.lutador }}

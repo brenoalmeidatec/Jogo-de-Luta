@@ -461,6 +461,9 @@ def main():
     ritmo_elenco.aplicar("gutto", SAIDA)
     import reacoes_elenco
     reacoes_elenco.aplicar("gutto", SAIDA)
+    import revisao_corpo, revisao_aura
+    revisao_corpo.aplicar("gutto", SAIDA)
+    revisao_aura.aplicar(SAIDA)
     print(f"{len(s.lista)} sprites, {len(a.acoes)} ações em {SAIDA}")
 
 

@@ -1220,6 +1220,9 @@ def main():
     ck_reacoes.aplicar(SAIDA)
     import ck_eixos
     ck_eixos.aplicar(SAIDA)
+    import revisao_corpo, revisao_aura
+    revisao_corpo.aplicar("ck", SAIDA)
+    revisao_aura.aplicar(SAIDA)
     print(f"{len(s.lista)} sprites, {len(a.acoes)} ações em {SAIDA}")
 
 

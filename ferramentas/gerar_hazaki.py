@@ -1376,6 +1376,9 @@ def main():
     hazak_perto.aplicar(SAIDA)
     import reacoes_elenco
     reacoes_elenco.aplicar("hazaki", SAIDA)
+    import revisao_corpo, revisao_aura
+    revisao_corpo.aplicar("hazaki", SAIDA)
+    revisao_aura.aplicar(SAIDA)
     print(f"{gravados} sprites no .sff (de {len(s.lista)} carregados), {len(a.acoes)} ações em {SAIDA}")
     if "--contato" in sys.argv:
         contato(Path(sys.argv[sys.argv.index("--contato") + 1]), s)
