@@ -100,17 +100,17 @@ p2.front67.layerno = 2
 p1.pos = 16,688
 p1.bg0.spr = 20,0
 p1.bg0.layerno = 2
-p1.bg0500.spr = 20,1
+p1.bg0500.anim = 711
 p1.bg0500.layerno = 2
-p1.bg01000.spr = 20,2
+p1.bg01000.anim = 712
 p1.bg01000.layerno = 2
-p1.bg01500.spr = 20,3
+p1.bg01500.anim = 713
 p1.bg01500.layerno = 2
-p1.bg02000.spr = 20,4
+p1.bg02000.anim = 714
 p1.bg02000.layerno = 2
-p1.bg02500.spr = 20,5
+p1.bg02500.anim = 715
 p1.bg02500.layerno = 2
-p1.bg03000.spr = 20,6
+p1.bg03000.anim = 716
 p1.bg03000.layerno = 2
 p1.front.spr = 21,0
 p1.front.layerno = 2
@@ -123,17 +123,17 @@ p1.levelbars = 1
 p2.pos = 884,688
 p2.bg0.spr = 20,10
 p2.bg0.layerno = 2
-p2.bg0500.spr = 20,11
+p2.bg0500.anim = 721
 p2.bg0500.layerno = 2
-p2.bg01000.spr = 20,12
+p2.bg01000.anim = 722
 p2.bg01000.layerno = 2
-p2.bg01500.spr = 20,13
+p2.bg01500.anim = 723
 p2.bg01500.layerno = 2
-p2.bg02000.spr = 20,14
+p2.bg02000.anim = 724
 p2.bg02000.layerno = 2
-p2.bg02500.spr = 20,15
+p2.bg02500.anim = 725
 p2.bg02500.layerno = 2
-p2.bg03000.spr = 20,16
+p2.bg03000.anim = 726
 p2.bg03000.layerno = 2
 p2.front.spr = 21,1
 p2.front.layerno = 2
@@ -375,6 +375,54 @@ p2.counter.layerno = 2
 17,0, 0,0, 12
 18,0, 0,0, 6
 
+[Begin Action 711]
+23,1, 0,0, 8
+20,1, 0,0, -1
+
+[Begin Action 712]
+23,2, 0,0, 8
+20,2, 0,0, -1
+
+[Begin Action 713]
+23,3, 0,0, 8
+20,3, 0,0, -1
+
+[Begin Action 714]
+23,4, 0,0, 8
+20,4, 0,0, -1
+
+[Begin Action 715]
+23,5, 0,0, 8
+20,5, 0,0, -1
+
+[Begin Action 716]
+23,6, 0,0, 8
+20,6, 0,0, -1
+
 [Begin Action 702]
 17,1, 0,0, 12
 18,1, 0,0, 6
+
+[Begin Action 721]
+23,11, 0,0, 8
+20,11, 0,0, -1
+
+[Begin Action 722]
+23,12, 0,0, 8
+20,12, 0,0, -1
+
+[Begin Action 723]
+23,13, 0,0, 8
+20,13, 0,0, -1
+
+[Begin Action 724]
+23,14, 0,0, 8
+20,14, 0,0, -1
+
+[Begin Action 725]
+23,15, 0,0, 8
+20,15, 0,0, -1
+
+[Begin Action 726]
+23,16, 0,0, 8
+20,16, 0,0, -1

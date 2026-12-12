@@ -1081,6 +1081,15 @@ def sprites_fight():
     compostos, cheio, pronto, _ = poder_sprites()
     for k, c in enumerate(compostos):
         s += [(20, k, c, 0, 0), (20, 10 + k, espelhar(c), 0, 0)]
+        if k:
+            # Ao cruzar cada faixa de meio estoque, acende somente a gema recém-alterada.
+            luz = c.copy()
+            x = HUD2["poder"][0]+4+(k-1)//2*HUD2["gema_passo"]
+            if k % 2 == 0:
+                luz.alpha_composite(losango(10,"giz","giz","ouro"),(x,0))
+            else:
+                ImageDraw.Draw(luz).line((x+2,5,x+7,5),fill=cor("mar_cl"))
+            s += [(23,k,luz,0,0),(23,10+k,espelhar(luz),0,0)]
     for g, e in [(21, cheio), (22, pronto)]:
         s += [(g, 0, e, 0, 0), (g, 1, espelhar(e), 0, 0)]
     for j in (1, 2):
@@ -1770,7 +1779,7 @@ p{j}.front67.anim = {700+j}
         t += f"p{j}.pos = {pos[0]},{pos[1]}\n"
         t += f"p{j}.bg0.spr = 20,{base}\n"
         for nv in range(1, 7):
-            t += f"p{j}.bg0{nv * 500}.spr = 20,{base + nv}\n"
+            t += f"p{j}.bg0{nv * 500}.anim = {710 + base + nv}\n"
         t += f"p{j}.front.spr = 21,{sufixo}\np{j}.front.offset = {px0},{py0}\n"
         t += f"p{j}.front3000.spr = 22,{sufixo}\np{j}.front3000.offset = {px0},{py0}\n"
         t += f"p{j}.range.x = {faixa}\np{j}.levelbars = 1\n"
@@ -1880,6 +1889,9 @@ useiconupto = 4
         t += f"62,{q}, 0,0, {tm}\n"
     for j in (1,2):
         t += f"\n[Begin Action {700+j}]\n17,{j-1}, 0,0, 12\n18,{j-1}, 0,0, 6\n"
+        for k in range(1,7):
+            i = (j-1)*10+k
+            t += f"\n[Begin Action {710+i}]\n23,{i}, 0,0, 8\n20,{i}, 0,0, -1\n"
     return hud_por_cima(t)
 
 
@@ -2225,13 +2237,27 @@ def previa_hud(fig_spr, fdefs, fontes, sys_spr, sdefs, sacoes, fundo="ceu"):
             x0, x1 = faixa_preenchida(px_, faixa, fr)
             spr(tela, fig_spr, tuple(int(v) for v in nums(lb[f"{chave}.spr"])), px_ + ox, py_ + oy,
                 janela=(x0, 0, x1, 720))
+        # Exemplo de pressão de guarda, nas mesmas coordenadas e faixas do motor.
+        gb = secao(fdefs, "guardbar")
+        gx, gy = nums(gb[f"p{j}.pos"])
+        _, acoes = ler_def(MOTIF / "fight.def")
+        fr = .28 if j == 1 else .84
+        spr(tela, fig_spr, tuple(map(int,nums(gb[f"p{j}.bg0.spr"]))),gx,gy)
+        barra = (tuple(map(int,nums(gb[f"p{j}.front.spr"]))) if fr < .67 else
+                 tuple(acoes[int(gb[f"p{j}.front67.anim"])][0][:2]))
+        x0,x1 = faixa_preenchida(gx, list(map(int,nums(gb[f"p{j}.range.x"]))),fr)
+        spr(tela,fig_spr,barra,gx,gy,janela=(x0,0,x1,720))
         # poder
         qx, qy = nums(pb[f"p{j}.pos"])
-        niveis = sorted(int(k[len(f"p{j}.bg0"):-4] or 0) for k in pb if k.startswith(f"p{j}.bg0")
-                        and k.endswith(".spr"))
+        niveis = [int(k.split(".")[1][3:] or 0) for k in pb
+                  if k.startswith(f"p{j}.bg0") and k.endswith((".spr",".anim"))]
         nv = max(n for n in niveis if e["poder"] >= n)
-        chave = f"p{j}.bg0{nv if nv else ''}.spr"
-        spr(tela, fig_spr, tuple(int(v) for v in nums(pb[chave])), qx, qy)
+        chave = f"p{j}.bg0{nv if nv else ''}"
+        if chave+".anim" in pb:
+            estoque = tuple(acoes[int(pb[chave+".anim"])][-1][:2])
+        else:
+            estoque = tuple(int(v) for v in nums(pb[chave+".spr"]))
+        spr(tela, fig_spr, estoque, qx, qy)
         fr = e["poder"] / 1000 - min(e["poder"] // 1000, 2)
         x0, x1 = faixa_preenchida(qx, [int(v) for v in nums(pb[f"p{j}.range.x"])], fr)
         ox, oy = nums(pb[f"p{j}.front.offset"])
@@ -2340,7 +2366,7 @@ def verificar():
         for k, v in files.items():
             if (k.startswith("font") or k == "module") and not (MOTIF / v).exists():
                 raise SystemExit(f"ERRO: {nome_def} {k} = {v} nao existe")
-    obrig = ["lifebar", "simul lifebar", "turns lifebar", "powerbar", "face", "simul face", "turns face", "name",
+    obrig = ["guardbar", "lifebar", "simul lifebar", "turns lifebar", "powerbar", "face", "simul face", "turns face", "name",
              "simul name", "turns name", "time", "combo", "round", "winicon"]
     secs_f = [n for n, _ in ler_def(MOTIF / "fight.def")[0]]
     falta = [s for s in obrig if s not in secs_f]

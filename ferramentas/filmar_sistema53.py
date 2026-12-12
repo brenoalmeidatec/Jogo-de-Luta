@@ -14,11 +14,13 @@ class Entrada(Cena):
     def configurar(self, copia, gancho, isolar):
         # Quick match ignora a seleção. Entregar os mesmos maps usados pelo módulo.
         preparar = 'setAILevel(8); mapSet("chefe_final",1)' if self.chefe else 'mapSet("breu_secreto",1)'
-        gancho = gancho.replace('local t = 0','local t = 0\nlocal entrou = 0')
+        gancho = gancho.replace('local t = 0','local t = 0\nlocal entrou = 0; local n = 0')
         gancho = gancho.replace('if roundState() ~= 2 then return end', '''
   player(1)
   if roundState() < 2 then
     '''+preparar+'''
+    n = n + 1
+    if n % 60 == 1 then print("INTRO",n,stateNo(),anim(),time(),var(20),var(58)) end
     if stateNo() == 2000 then entrou = 1 end
     return
   end''')

@@ -202,6 +202,11 @@ def breu(cns):
     if CHEFE in cns:
         return cns
     cns = cns.replace('[Statedef -2]\n', '[Statedef -2]\n'+CHEFE,1)
+    # Durante a introdução a cena liga var(20) antes de var(58) memorizar a forma.
+    # O reset convencional nesse intervalo reiniciaria a cena indefinidamente.
+    reset = "[State -2, Zera Despertar na intro]\ntype = VarSet\ntrigger1 = roundstate < 2"
+    assert reset in cns
+    cns = cns.replace(reset,reset+" && !map(chefe_final) && !map(breu_secreto)",1)
     seletor = 'trigger1 = palno = 2 && roundstate >= 2'
     assert seletor in cns
     return cns.replace(seletor, 'trigger1 = map(breu_secreto) && !map(chefe_final)')
