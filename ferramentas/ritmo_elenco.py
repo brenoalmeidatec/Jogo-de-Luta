@@ -6,7 +6,7 @@ from pathlib import Path
 VOLTA = {
     #       200 230 400 430 215 245 210 240 410 440 700
     "gutto":     (11, 12, 11, 12, 17, 19, 20, 20, 20, 22, 30),
-    "raiclaven": ( 9, 10,  9, 10, 13, 14, 16, 17, 16, 17, 25),
+    "raiclaven": ( 9, 10,  9, 10, 13, 14, 16, 17, 16, 17, 29),
     "pengaro":   (10, 11, 10, 11, 15, 16, 18, 19, 18, 19, 28),
     "gbzin":     (10, 12, 10, 12, 16, 17, 19, 20, 19, 20, 29),
 }
@@ -33,7 +33,7 @@ def distribuir(quadros, limite, ticks):
     return "".join(partes)
 
 
-def ajustar_air(bloco, numero, volta, preparo):
+def ajustar_air(bloco, numero, volta, preparo, nome):
     if "; ritmo 53" in bloco:
         return bloco
     linhas = list(LINHA.finditer(bloco))
@@ -44,6 +44,10 @@ def ajustar_air(bloco, numero, volta, preparo):
         caixas = bloco[inicio:linha.start()]
         quadros.append((caixas, linha))
         inicio = linha.end()+1
+    if numero == 700 and nome == "raiclaven":
+        # Conservar os desenhos consecutivos da nuvem no centro do rolamento.
+        indices = [0, 3, 6, 9, *range(12, 31), 32, 34, 36, 37, 38, 39]
+        quadros = [quadros[i] for i in indices]
     if numero in (700, 5120):
         return cab + distribuir(quadros, len(quadros), volta) + "\n"
     ativos = [i for i, (c, _) in enumerate(quadros) if "Clsn1:" in c]
@@ -54,7 +58,12 @@ def ajustar_air(bloco, numero, volta, preparo):
     if volta is None:
         volta = sum(int(l[2]) for _, l in depois)
     contato = "".join(quadros[i][0] + quadros[i][1][0] + "\n" for i in ativos)
-    return cab + distribuir(antes, 2, preparo) + contato + distribuir(depois, 4, volta) + "\n"
+    # Recolher logo o membro quando a primeira pose de volta repete o contato.
+    if (nome, numero) in (("gutto", 245), ("gbzin", 210)):
+        retorno = distribuir(depois[:1], 1, 2) + distribuir(depois[1:], 3, volta-2)
+    else:
+        retorno = distribuir(depois, 4, volta)
+    return cab + distribuir(antes, 2, preparo) + contato + retorno + "\n"
 
 
 def aplicar(nome, pasta):
@@ -71,7 +80,7 @@ def aplicar(nome, pasta):
             numero -= 10000
         if numero not in tempos:
             return m[0]
-        return ajustar_air(m[0], numero, tempos[numero], curtos.get(numero))
+        return ajustar_air(m[0], numero, tempos[numero], curtos.get(numero), nome)
 
     def estado(m):
         n = int(m[1])
