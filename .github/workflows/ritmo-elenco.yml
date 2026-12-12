@@ -1,0 +1,32 @@
+name: Ritmo do elenco
+on:
+  push:
+    branches: [codex/ritmo-elenco]
+permissions:
+  contents: read
+jobs:
+  combate:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        lutador: [gutto, raiclaven, pengaro, gbzin, hazaki]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            chars/${{ matrix.lutador }}
+            chars/hazaki
+            ferramentas/robo
+            motif/nazafight
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y xvfb xauth libgl1-mesa-dri libopenal1 libglfw3 libasound2 libdecor-0-0
+      - run: python3 ferramentas/vantagem.py ${{ matrix.lutador }} --estados 200,210,215,230,240,245,400,410,430,440,260 --json resultado/${{ matrix.lutador }}.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vantagem-${{ matrix.lutador }}
+          path: resultado/
+      - run: python3 ferramentas/testar_pengaro.py --linux --lutador ${{ matrix.lutador }}
+
