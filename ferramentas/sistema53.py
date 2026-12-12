@@ -12,8 +12,7 @@ ROSTOS = dict(ck=(54,0,74), gutto=(159,15,116), raiclaven=(96,23,119),
 
 SOLTAR = """[State 810, Soltar antes do TargetBind]
 type = ChangeState
-trigger1 = NumTarget
-trigger1 = target,stateno = 850
+trigger1 = enemynear,stateno = 850
 value = 850
 
 """
@@ -131,6 +130,8 @@ def regras(cns):
 def retrato(ar):
     x,y,l = ROSTOS[ar.nome]
     im = ar.foto(0,0,1)[0].crop((x,y,x+l,y+l)).resize((100,100),Image.Resampling.NEAREST)
+    if ar.nome == "pengaro":  # não reutilizar o casaco e chifres do conceito descartado
+        im = ar.ler((9000,0))[0]
     fundo = Image.new('RGBA',(100,100),'#251331')
     d = ImageDraw.Draw(fundo)
     for i in range(-100,100,12):
@@ -141,9 +142,76 @@ def retrato(ar):
     return fundo
 
 
+CHEFE = """
+[State -2, Breu - abertura do Arcade]
+type = ChangeState
+triggerall = !IsHelper && map(chefe_final) && AILevel > 0
+trigger1 = RoundState < 2 && StateNo != 2000 && var(58) = 0 && var(20) = 0
+value = 2000
+
+[State -2, Breu - segura a contagem]
+type = AssertSpecial
+trigger1 = map(chefe_final) && StateNo = 2000 && RoundState < 2
+flag = intro
+
+[State -2, Breu - nome exclusivo da final]
+type = ModifyPlayer
+trigger1 = map(chefe_final) && AILevel > 0 && !IsHelper && RoundState < 2
+displayname = "PENGARÓ CHEFE"
+
+[State -2, Breu - defesa]
+type = DefenceMulSet
+trigger1 = map(chefe_final) && AILevel > 0 && !IsHelper
+multype = 0
+onhit = 0
+value = .85
+
+[State -2, Breu - sem tontura]
+type = DizzyPointsSet
+trigger1 = map(chefe_final) && AILevel > 0 && !IsHelper
+value = DizzyPointsMax
+ignorehitpause = 1
+
+[State -2, Breu - prepara a armadura]
+type = MapSet
+trigger1 = Time = 0 && (StateNo = 210 || StateNo = 215 || StateNo = 240 || StateNo = 245)
+map = "breu_absorveu"
+value = 0
+
+[State -2, Breu - consome no primeiro contato]
+type = MapSet
+trigger1 = GetHitVar(frame)
+map = "breu_absorveu"
+value = 1
+ignorehitpause = 1
+
+[State -2, Breu - um impacto sem interromper o forte]
+type = HitOverride
+triggerall = map(chefe_final) && AILevel > 0 && !IsHelper && Alive
+triggerall = !map(breu_absorveu)
+trigger1 = StateNo = 210 || StateNo = 215 || StateNo = 240 || StateNo = 245
+attr = SCA, NA, SA, HA, NP, SP, HP
+slot = 7
+time = 1
+keepstate = 1
+
+"""
+
+
+def breu(cns):
+    if CHEFE in cns:
+        return cns
+    cns = cns.replace('[Statedef -2]\n', '[Statedef -2]\n'+CHEFE,1)
+    seletor = 'trigger1 = palno = 2 && roundstate >= 2'
+    assert seletor in cns
+    return cns.replace(seletor, 'trigger1 = map(breu_secreto) && !map(chefe_final)')
+
+
 def aplicar(pasta):
     ar = Arquivo(Path(pasta))
     ar.cns = por_remap(deslocamento(regras(ar.cns)), {(9000,0):(9000,2)})
+    if ar.nome == "pengaro":
+        ar.cns = breu(ar.cns)
     if (9000,2) not in ar.chaves:
         ar.gravar({(9000,2):(retrato(ar),0,0)})
     else:

@@ -3192,8 +3192,7 @@ var(2) = command = "holdback"
 
 [State 810, Soltar antes do TargetBind]
 type = ChangeState
-trigger1 = NumTarget
-trigger1 = target,stateno = 850
+trigger1 = enemynear,stateno = 850
 value = 850
 
 [State 810, Segura]

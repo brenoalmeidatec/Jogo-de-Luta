@@ -78,18 +78,43 @@ hook.add("main.t_itemname", "nazaEscolhaMapa", function(t, item)
 end)
 
 
--- CHEFE FINAL DO ARCADE (checkup geral, 2026-11-25; conceito do Breno de 2026-11-11: o endiabrado e o boss final).
--- Na ultima luta do Arcade, a CPU recebe o map chefe_final. A IA da CPU (ferramentas/ia_cpu.py, no [Statedef -2] de
--- cada lutador) le esse map: enche a barra e desperta logo no comeco, com a cena da transformacao. Como a forma fica ate
--- o fim da luta (forma_permanente.py), o chefe luta despertado o resto da partida.
-hook.add("loop#arcade", "nazaChefeFinal", function()
-	if not (start and start.t_roster) or #start.t_roster == 0 or matchNo() < #start.t_roster then
-		return
+-- O membro carrega a escolha junto com ele, inclusive quando a ordem do time muda.
+hook.add("start.f_selectMenu.selected", "nazaStart", function(side, member, escolhido, equipe, jogador)
+	local controle = start.f_menuCmd(side)
+	for _, entrada in ipairs(equipe.t_selCmd or {}) do
+		if entrada.player == jogador then controle = entrada.cmd; break end
 	end
+	escolhido.breu = commandGetState(controle, '/s')
+end)
+
+local function finalArcade()
+	return gameMode() == "arcade" and start and start.t_roster and
+		#start.t_roster > 0 and matchNo() == #start.t_roster
+end
+
+-- Troca somente a primeira vaga da CPU antes do carregamento do adversário.
+hook.add("start.launchFight.selected", "nazaFinal", function(side, member, escolhido)
+	if side ~= 2 or member ~= 1 or not finalArcade() then return end
+	for def, ref in pairs(main.t_charDef) do
+		if def:lower():match("pengaro%.def$") or def:lower() == "pengaro" then
+			escolhido.ref, escolhido.pal = ref, 1
+			break
+		end
+	end
+end)
+
+hook.add("loop", "nazaBreu", function()
+	if roundState() >= 2 or not (start and start.p) then return end
 	local antes = id()
-	for p = 1, 8 do
-		if player(p) and aiLevel() > 0 then
-			mapSet("chefe_final", 1)
+	for lado = 1, 2 do
+		local equipe = start.p[lado]
+		for membro, escolha in ipairs(equipe and equipe.t_selected or {}) do
+			local pn = start.f_getPlayerNo(lado, membro)
+			if player(pn) and name():lower() == "pengaro" then
+				local chefe = lado == 2 and membro == 1 and aiLevel() > 0 and finalArcade()
+				mapSet("chefe_final", chefe and 1 or 0)
+				mapSet("breu_secreto", escolha.breu and not chefe and 1 or 0)
+			end
 		end
 	end
 	playerId(antes)

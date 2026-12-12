@@ -150,16 +150,17 @@ do
       acao(function()
         if caso[1]=="pulo" then held[1].holdup=clock()+9 end
         com(1,function() changeState(caso[2]) end)
-        c.inicio=clock()
+        c.inicio=clock()+1 -- primeiro tique executado pelo estado
       end)
       local ar = caso[2]==40 and 50 or 107
       need(estadoEm(ar),12,"subiu")
-      acao(function() c.ar=clock() end)
+      acao(function() c.ar=clock()-1 end)
       need(function() return st1()~=ar end,55,"pousou")
       acao(function()
-        log("MEDIDA " .. caso[1] .. " preparo=" .. (c.ar-c.inicio) .. " voo=" .. (clock()-c.ar))
-        c.voo=clock()-c.ar
+        log("MEDIDA " .. caso[1] .. " preparo=" .. (c.ar-c.inicio) .. " voo=" .. (clock()-1-c.ar))
+        c.voo=clock()-1-c.ar
       end)
+      need(function() return c.ar-c.inicio==(ar==50 and 4 or 3) end,1,"preparo")
       need(function() return c.voo==caso[3] end,1,"voo de " .. caso[3])
     end)
   end
@@ -1421,7 +1422,7 @@ do
   diaboD(4521, "demonio: Rasgo Ascendente (fd_y) pega quem pula", function()
     approach(90)
     acao(function() c.vida0 = lifeP2() end)
-    press(2, {"pulo", "holdfwd"}, 3)
+    press(2, {"pulo", "holdfwd", "holdup"}, 8) -- pulo completo, não o pulinho de 23 ticks
     need(function() return snap(2).y < -30 end, 30, "P2 no ar", false)
     need(function() return snap(1).d < 45 end, 40, "P2 chegando pelo ar", false)
     press(1, {"fd_y"}, 3)
