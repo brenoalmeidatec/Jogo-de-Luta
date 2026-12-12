@@ -3330,3 +3330,13 @@ em camera lenta e grafico em docs/ritmo-ck. O GIF usa AIR/SFF em eixo fixo.
 A regua SFF acusa os mesmos 30 alertas nos dois AIR, fora das acoes editadas.
 Faltam revisar esses alertas, corrida, recuo, defesas, reacoes no ar, saltos,
 video no motor e teste humano. Sem publicacao deste lote na mugen por enquanto.
+
+## 2026-12-11 - CK, reações e poses no motor (#53)
+
+A régua SFF passou de trinta alertas a zero. Os 22 trechos repetidos agora transferem peso,
+a costura foi recomposta em três desenhos e cinco quadros levam efeitos em camada própria.
+Guarda aérea, defesa baixa, corrida, recuo e reações ao impacto atualizados. Modelo 12/12 e 21/21.
+Execução 48903244077 no Linux com anatomia, combate e prévia aprovados.
+Os GIFs golpes e reacoes em docs/ritmo-ck mostram animações em eixo fixo no IKEMEN.
+A luta automatizada roda separadamente. Falta jogar manualmente e avaliar o deslocamento
+e a duração dos saltos no hardware do jogador.
