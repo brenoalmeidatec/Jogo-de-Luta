@@ -3408,3 +3408,9 @@ Primeira versão instrumental original, gerada por ferramentas/compor_trilha.py,
 O Despertar do Gbzin usa a chamada existente no CNS e repete 66,67 s. A vitória usa 4,8 s sem repetição no
 system.def e no gerador do layout. As duas mediram -14 LUFS. As 13 emendas passaram em conferir_loops.py.
 No Gbzin a variação foi de 0,3 dB. A reprodução dentro do jogo e a aprovação artística ficam pendentes.
+
+## 2026-12-12 — Prévia alternativa da trilha (#55)
+
+[Arranjo MIDI e instruções](docs/trilha-timbres/README.md) para Timbres of Heaven 4.00(G).
+Os dois MP3 mediram -14 LUFS. A emenda do Grão-Pastor ficou em 1,05 dB no MP3 e 1,09 dB no OGG.
+O banco e as renderizações ficaram fora do Git. Sem troca das faixas do jogo e sem teste no motor.
