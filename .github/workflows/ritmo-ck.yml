@@ -65,6 +65,7 @@ jobs:
             sprites/ck_e/pecas
             sprites/ck/pecas_e
       - run: python3 -m pip install pillow 'numpy<2' opencv-python-headless==4.10.0.84 scikit-image
+      - run: python3 ferramentas/testar_eixos_ck.py
       - run: python3 ferramentas/regua_corpo.py ck
       - run: python3 ferramentas/regua_sff.py ck
       - run: python3 ferramentas/modelo_personagem.py ck

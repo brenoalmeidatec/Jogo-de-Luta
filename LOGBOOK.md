@@ -3355,3 +3355,18 @@ A prévia isola as poses. Ainda falta avaliar deslocamento em partida manual.
 A régua de sprites nas ações 200 a 4999 ficou limpa no CK. Nos demais ainda há
 [140 ocorrências para triagem](docs/ritmo-ck/pendencias.md), incluindo efeitos e quadros
 repetidos. Gutto 39, Raiclaven 39, Pengaró 12, Gbzin 44 e Hazak 6.
+
+### 2026-12-11 | CK, pernas e continuidade
+
+O CK passava na regua geral, mas a caminhada deformava a bermuda e a corrida trocava
+o desenho. ck_eixos monta coxa e canela com comprimentos constantes e substitui
+149 elementos em 11 acoes da forma base. O contra-ataque de 1701 usa a pose do jab.
+A forma despertada conserva o mapeamento anterior. testar_eixos_ck.py verifica
+o apoio no mundo durante a caminhada, as costuras e as partes soltas no SFF.
+
+Os GIFs em docs/ritmo-ck comparam o CK com 490c731. A captura agora usa todos os
+tiques, proporcao original e esconde o adversario somente na previa. O video elenco.mp4
+comeca pelo CK, seguido de Gutto (0:13), Raiclaven (0:28), Pengaro (0:43),
+Gbzin (0:58) e Hazak (1:12). Para os outros cinco a referencia continua sendo 00ae68e.
+Execucoes 48907746577 e 48907800057, 1396 verificacoes de combate aprovadas.
+O ensaio de poses fixa o eixo do lutador. Falta validar deslocamento em partida manual.
