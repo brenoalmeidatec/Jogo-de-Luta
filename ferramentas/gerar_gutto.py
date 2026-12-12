@@ -457,6 +457,8 @@ def main():
     falas_vitoria.aplicar("gutto", SAIDA)
     import agachamento_elenco
     agachamento_elenco.aplicar("gutto", SAIDA)
+    import ritmo_elenco
+    ritmo_elenco.aplicar("gutto", SAIDA)
     print(f"{len(s.lista)} sprites, {len(a.acoes)} ações em {SAIDA}")
 
 
