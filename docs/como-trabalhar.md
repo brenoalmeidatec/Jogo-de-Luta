@@ -90,7 +90,9 @@ continuam em [`regras-dos-lutadores.md`](regras-dos-lutadores.md). Estilo e core
 
 - Forma normal: garrafa de whisky na mão de trás, desenhada em todo quadro.
 - Despertar: ele bebe, vê a garrafa vazia, joga no chão, ela quebra e as sombras o possuem.
-- Endiabrado: **boss final** (conceito aprovado em 2026-11-11, `sprites/pengaro/quadros/folhas_arcade/e_conceito.png`).
+- **Endiabrado mudou (Breno, 2026-12-12):** é o próprio Pengaró tomado pelo Breu, reconhecível como os possuídos do
+  KOF; o visual abaixo saiu. Vale o [`conceito-possessao-do-breu.md`](conceito-possessao-do-breu.md).
+- Endiabrado (histórico): **boss final** (conceito aprovado em 2026-11-11, `sprites/pengaro/quadros/folhas_arcade/e_conceito.png`).
   Mesmo rosto, corpo e altura, **sem garrafa**; pele marrom-escura arroxeada, olhos violeta sem pupila, cabelo comprido
   e revolto com pontas violeta, dois chifres curtos de fumaça; casaco de mestre preto sem manga com friso dourado e
   forro roxo, barra rasgada até a canela; rachaduras violeta no peito; corda trançada ouro e violeta; calça preta com

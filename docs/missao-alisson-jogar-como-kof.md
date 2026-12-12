@@ -107,19 +107,25 @@ pose. Cada pose segue as 12 leis do corpo e as camadas perto e longe.
   rolamento, andar para trás e uma reação nova, na issue desta missão.
 - `LOGBOOK.md` com o que entrou e o que ninguém jogou ainda.
 
-## 7. O Endiabrado como os possuídos do KOF (Breno, 2026-12-11)
+## 7. O Endiabrado como os possuídos do KOF (Breno, 2026-12-11; ajustado em 2026-12-12)
 
-Conceito completo: [`conceito-possessao-do-breu.md`](conceito-possessao-do-breu.md). Resumo do que entra para você:
+Conceito completo: [`conceito-possessao-do-breu.md`](conceito-possessao-do-breu.md).
 
-1. **Corpo possuído** no kit `pecas_e/`: parado curvado com espasmo, andar arrastado, corrida baixa, pulo encolhido,
-   apanhar rindo, vitória e derrota novas (a derrota mostra o Pengaró normal caído quando o Breu sai).
-2. **Folhas `e_` redesenhadas** com esse corpo: mão vira garra que rasga, mesmos nomes, comandos e caixas; volta dos
-   golpes +3 a +5 ticks em relação ao normal.
-3. **3 especiais e 1 super novos:** Rasgo do Breu, Salto do Breu, Uivo do Breu e Sombra Grande (tabela na seção 3 do
-   conceito).
+**Ajuste do Breno (12/12):** o possuído tem que continuar sendo **o Pengaró**, como no KOF, só tomado pela sombra. O
+visual do Endiabrado de 11/11 (casaco, chifres, pele roxa, algemas) sai.
+
+1. **Visual:** o Pengaró normal (rosto, cabelo, roupa, cores) com olhos violeta, breu escorrendo das mãos até o cotovelo
+   e dos pés até a canela, veias violeta finas no pescoço, gargalo quebrado na mão de trás e uma sombra no chão com
+   olhos. Feito com **peças do Breu por cima do kit normal**, não com kit novo; o remap do Despertar troca só as cores
+   do Breu e essas peças.
+2. **Corpo:** a mesma ginga, mais baixa e pesada, com espasmo a cada 3 s; apanha e ri; derrota com o Breu saindo e o
+   Pengaró normal caindo.
+3. **Golpes:** os do kit atual do Endiabrado, com o corpo possuído e risco violeta das mãos de breu, mais 3 especiais e
+   1 super (Rasgo, Salto e Uivo do Breu; Sombra Grande, que agora é a sombra do chão levantando).
 4. **Chefe no Arcade:** a luta final começa com o Pengaró normal e roda a cena da transformação antes do "Luta!"; o
    possuído não fica tonto, recebe 15% menos dano e tem armadura de 1 acerto no golpe forte.
 5. **Versão secreta na seleção** (start segurado no Pengaró), já possuída, sem a força de chefe.
 
-Porta antes das folhas: o conceito da pose possuída (passo 1 da seção 6 do conceito) aprovado pelo Breno. Os itens 4 e
-5, que são só código, podem começar antes.
+Porta antes das peças e folhas: o conceito novo (passo 1 da seção 7 do conceito) aprovado pelo Breno. Os itens 4 e 5,
+que são só código, podem começar antes. As folhas `e_` do Lote 7 com o visual antigo não devem ser refeitas nem
+ligadas de novo.

@@ -1,5 +1,9 @@
 # Pengaró
 
+> **Endiabrado mudou (Breno, 2026-12-12):** o possuído é o próprio Pengaró tomado pelo Breu, reconhecível como no
+> KOF. O visual de 2026-11-11 descrito abaixo (casaco, chifres, pele arroxeada, algemas) saiu. Vale o
+> [`conceito-possessao-do-breu.md`](../conceito-possessao-do-breu.md).
+
 Estilo de luta: capoeira de bar. Ginga, rasteira, compasso (parada de mão) e armada, com a garrafa de whisky na mão
 de trás e lata de cerveja para arremessar. Gosta de chimpanzés (faz parte da história).
 Personalidade / falas: boleiro, cachaceiro e resenhista. As falas estão desligadas (`BALOES_LIGADOS = False`) até o
