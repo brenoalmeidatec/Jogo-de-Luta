@@ -1318,6 +1318,8 @@ def main():
     falas_vitoria.aplicar("gbzin", SAIDA)
     import ritmo_elenco
     ritmo_elenco.aplicar("gbzin", SAIDA)
+    import reacoes_elenco
+    reacoes_elenco.aplicar("gbzin", SAIDA)
 
 
 if __name__ == "__main__":
