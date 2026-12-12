@@ -30,6 +30,8 @@ Clsn2Default: 1
 Clsn2Default: 1
  Clsn2[0] = -72, -72, 72, -300
 49005,0, 0,0, 3
+57536,0, 0,0, 3
+57536,1, 0,0, 8
 49005,1, 0,0, -1
 
 [Begin Action 10]
@@ -2580,6 +2582,7 @@ Clsn2Default: 1
 [Begin Action 131]
 Clsn2Default: 1
  Clsn2[0] = -84, 0, 84, -240
+57536,2, 0,0, 3
 49018,0, 0,0, -1
 
 [Begin Action 141]
@@ -2595,6 +2598,7 @@ Clsn2Default: 1
 [Begin Action 132]
 Clsn2Default: 1
  Clsn2[0] = -72, -72, 72, -300
+57536,5, 0,0, 3
 49019,0, 0,0, -1
 
 [Begin Action 142]
@@ -2912,7 +2916,9 @@ Clsn2Default: 1
 [Begin Action 5030]
 Clsn2Default: 1
  Clsn2[0] = -72, -72, 72, -300
-49127,0, 0,0, -1
+57536,3, 0,0, 3
+49127,0, 0,0, 4
+57536,4, 0,0, -1
 
 [Begin Action 5035]
 Clsn2Default: 1
@@ -2922,7 +2928,8 @@ Clsn2Default: 1
 [Begin Action 5040]
 Clsn2Default: 1
  Clsn2[0] = -72, -72, 72, -300
-49129,0, 0,0, -1
+49129,0, 0,0, 4
+57536,6, 0,0, -1
 
 [Begin Action 5051]
 Clsn2Default: 1
@@ -19869,3 +19876,4 @@ Loopstart
 8200,2, 0,0, 2, , , 0.95, 0.95
 8200,3, 0,0, 2, , , 0.95, 0.95
 
+; reacoes elenco 53
