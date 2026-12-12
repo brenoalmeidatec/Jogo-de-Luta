@@ -1,0 +1,40 @@
+name: Entrada e quebra de guarda
+on:
+  push:
+    branches: [codex/entrada53]
+permissions:
+  contents: read
+jobs:
+  combate:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            chars/ck
+            chars/pengaro
+            chars/hazaki
+            chars/gbzin
+            ferramentas/robo
+            motif/nazafight
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y xvfb xauth xdotool libgl1-mesa-dri libopenal1 libglfw3 libasound2 libdecor-0-0
+      - uses: actions/checkout@v4
+        with:
+          ref: a91311c75cb67c6ac7c98136dc7a90031fc9b5cf
+          path: antes
+          sparse-checkout: |
+            motif/nazafight
+            chars/ck
+            chars/pengaro
+            chars/hazaki
+            chars/gbzin
+      - run: python3 -m pip install pillow 'numpy<2' opencv-python-headless==4.10.0.84
+      - run: xvfb-run -a -s '-screen 0 1280x720x24' python3 ferramentas/filmar_sistema53.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: entrada
+          path: previa/
