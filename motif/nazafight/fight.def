@@ -27,7 +27,7 @@ scale = 4
 ; abre junto do relogio: o motor prende o enchimento no 1o valor de range.x. Ouro > 50%, laranja 26-50%, vermelho <= 25%;
 ; o dano que ainda vai cair fica em branco.
 [Lifebar]
-mid.delay = 30
+mid.delay = 16
 p1.pos = 128,18
 p1.bg0.spr = 10,0
 p1.bg0.layerno = 2
@@ -67,6 +67,33 @@ p2.range.x = 461,6
 [Turns Lifebar]
 [Tag Lifebar]
 
+; Pressao acumulada, inverso da reserva real do IKEMEN.
+[Guardbar]
+p1.pos = 144,68
+p1.range.x = 0,423
+p1.invertfill = 1
+p1.bg0.spr = 15,0
+p1.bg0.layerno = 2
+p1.front.spr = 16,0
+p1.front.layerno = 2
+p1.front67.anim = 701
+p1.front67.layerno = 2
+p2.pos = 712,68
+p2.range.x = 423,0
+p2.invertfill = 1
+p2.bg0.spr = 15,1
+p2.bg0.layerno = 2
+p2.front.spr = 16,1
+p2.front.layerno = 2
+p2.front67.anim = 702
+p2.front67.layerno = 2
+
+[Simul Guardbar]
+[Simul_3P Guardbar]
+[Simul_4P Guardbar]
+[Turns Guardbar]
+[Tag Guardbar]
+
 ; Poder: trilho fino azul + 3 losangos de estoque (vazio -> enchendo -> pronto, em ouro). levelbars = enche de novo
 ; a cada estoque; com 3 estoques a barra fica de ouro.
 [Powerbar]
@@ -93,7 +120,7 @@ p1.front3000.layerno = 2
 p1.front3000.offset = 6,4
 p1.range.x = 6,293
 p1.levelbars = 1
-p2.pos = 896,688
+p2.pos = 884,688
 p2.bg0.spr = 20,10
 p2.bg0.layerno = 2
 p2.bg0500.spr = 20,11
@@ -110,11 +137,11 @@ p2.bg03000.spr = 20,16
 p2.bg03000.layerno = 2
 p2.front.spr = 21,1
 p2.front.layerno = 2
-p2.front.offset = 74,4
+p2.front.offset = 86,4
 p2.front3000.spr = 22,1
 p2.front3000.layerno = 2
-p2.front3000.offset = 74,4
-p2.range.x = 361,74
+p2.front3000.offset = 86,4
+p2.range.x = 373,86
 p2.levelbars = 1
 
 ; Retrato pequeno: fundo escuro riscado atras, 9000,0 do lutador (100x100), anel fino na cor do jogador por cima.
@@ -147,10 +174,10 @@ p2.top.layerno = 2
 [Tag Face]
 
 [Name]
-p1.pos = 140,68
+p1.pos = 148,68
 p1.name.font = 6,0,1
 p1.name.layerno = 2
-p2.pos = 1140,68
+p2.pos = 1132,68
 p2.name.font = 6,0,-1
 p2.name.layerno = 2
 [Simul Name]
@@ -172,7 +199,7 @@ counter10.offset = 0,45
 framespercount = 60
 
 [Combo]
-pos = 40,300
+pos = 28,184
 start.x = -320
 counter.font = 1,0,1
 counter.layerno = 2
@@ -343,3 +370,11 @@ p2.counter.layerno = 2
 62,3, 0,0, 6
 62,4, 0,0, 6
 62,5, 0,0, -1
+
+[Begin Action 701]
+17,0, 0,0, 12
+18,0, 0,0, 6
+
+[Begin Action 702]
+17,1, 0,0, 12
+18,1, 0,0, 6

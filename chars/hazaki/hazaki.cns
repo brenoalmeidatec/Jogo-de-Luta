@@ -708,6 +708,7 @@
 7930,14 = 7931,15
 7930,16 = 7931,17
 7930,18 = 7931,19
+9000,0 = 9000,2
 
 [Data]
 life = 900
@@ -3421,7 +3422,7 @@ ctrl = 0
 sprpriority = 2
 ; desenhos do agarrão pe = 1008,0 1009,0 1010,0 1011,0 1012,0 1013,0 1014,0 1015,0 1289,0 1290,0 1292,0 1293,0 1202,0 1205,0 1186,0 1189,0 1450,0 1452,0
 
-; Abraço de Quebrada: pega, segura, 5 pancadas e arremessa. Escape: y ou b no começo.
+; Abraço de Quebrada: pega, segura, 5 pancadas e arremessa.
 [State 810, som comum]
 type = PlaySnd
 trigger1 = Time = 0
@@ -3831,6 +3832,12 @@ trigger1 = var(20) > 0
 time = 8
 add = 140, 110, 60
 mul = 120, 55, 50
+
+[State 810, Soltar antes do TargetBind]
+type = ChangeState
+trigger1 = NumTarget
+trigger1 = target,stateno = 850
+value = 850
 
 [State 810, Segura]
 type = TargetBind
@@ -4357,7 +4364,7 @@ ctrl = 0
 sprpriority = 2
 ; desenhos do agarrão baixo = 1024,0 1025,0 1026,0 1027,0 1028,0 1029,0 1030,0 1031,0 1098,0 1099,0 1100,0 1186,0 1189,0
 
-; Puxa a Perna: pega, segura, 4 pancadas e arremessa. Escape: y ou b no começo.
+; Puxa a Perna: pega, segura, 4 pancadas e arremessa.
 [State 841, som comum]
 type = PlaySnd
 trigger1 = Time = 0
@@ -5152,7 +5159,7 @@ ctrl = 0
 sprpriority = 2
 ; desenhos do agarrão comando = 1016,0 1017,0 1018,0 1019,0 1020,0 1021,0 1022,0 1023,0 1459,0 1461,0 1289,0 1290,0 1202,0 1205,0
 
-; Cutucão Sacana: pega, segura, 5 pancadas e arremessa. Escape: y ou b no começo.
+; Cutucão Sacana: pega, segura, 5 pancadas e arremessa.
 [State 831, som comum]
 type = PlaySnd
 trigger1 = Time = 0
@@ -6066,10 +6073,10 @@ value = 5940
 [State 820, Escape]
 type = SelfState
 triggerall = Time <= 7
+triggerall = enemynear,stateno = 810
+triggerall = command = "holdfwd" || command = "holdback"
 trigger1 = command = "y"
-trigger2 = command = "b"
-value = 0
-ctrl = 1
+value = 850
 
 [State 820, Solto]
 type = SelfState
@@ -6087,14 +6094,6 @@ velset = 0,0
 type = ChangeAnim2
 trigger1 = Time = 0
 value = 5930
-
-[State 832, Escape]
-type = SelfState
-triggerall = Time <= 7
-trigger1 = command = "y"
-trigger2 = command = "b"
-value = 0
-ctrl = 1
 
 [State 832, Solto]
 type = SelfState
@@ -19262,3 +19261,22 @@ xshear = -0.02 * max(-5, min(5, root,map(au_sil_x)))
 ignorehitpause = 1
 
 ; <<< aura_silhueta.py
+
+[Statedef 850]
+type = S
+physics = N
+movetype = I
+anim = 130
+ctrl = 0
+velset = -3,0
+
+[State 850, Frear]
+type = VelMul
+trigger1 = Time >= 4
+x = .72
+
+[State 850, Voltar]
+type = ChangeState
+trigger1 = Time >= 10
+value = 0
+ctrl = 1

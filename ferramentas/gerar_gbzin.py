@@ -1323,6 +1323,8 @@ def main():
     import revisao_corpo, revisao_aura
     revisao_corpo.aplicar("gbzin", SAIDA)
     revisao_aura.aplicar(SAIDA)
+    import sistema53
+    sistema53.aplicar(SAIDA)
 
 
 if __name__ == "__main__":

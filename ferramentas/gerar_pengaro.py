@@ -4132,6 +4132,8 @@ def main():
     import revisao_corpo, revisao_aura
     revisao_corpo.aplicar("pengaro", SAIDA)
     revisao_aura.aplicar(SAIDA)
+    import sistema53
+    sistema53.aplicar(SAIDA)
     print(f"{len(s.lista)} sprites, {len(a.acoes)} ações em {SAIDA}")
     if SEM_FOLHA_BOSS:
         print("Endiabrado sem folha própria (pose emprestada do boss):", " ".join(sorted(SEM_FOLHA_BOSS)))

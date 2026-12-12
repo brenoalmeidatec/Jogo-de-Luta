@@ -489,6 +489,7 @@
 7930,38 = 7931,39
 7930,40 = 7931,41
 7930,42 = 7931,43
+9000,0 = 9000,2
 
 [Data]
 life = 1000
@@ -1719,7 +1720,7 @@ velset = 0,0
 ctrl = 0
 sprpriority = 2
 
-; Gola na Mão: boxe sujo: pega, segura, 3 pancadas e arremessa. Escape: y ou b no começo.
+; Gola na Mão: boxe sujo: pega, segura, 3 pancadas e arremessa.
 [State 810, som comum]
 type = PlaySnd
 trigger1 = Time = 0
@@ -1730,6 +1731,12 @@ value = F35,0
 type = VarSet
 trigger1 = Time = 0
 var(2) = command = "holdback"
+
+[State 810, Soltar antes do TargetBind]
+type = ChangeState
+trigger1 = NumTarget
+trigger1 = target,stateno = 850
+value = 850
 
 [State 810, Segura]
 type = TargetBind
@@ -2031,10 +2038,10 @@ value = 5940
 [State 820, Escape]
 type = SelfState
 triggerall = Time <= 7
+triggerall = enemynear,stateno = 810
+triggerall = command = "holdfwd" || command = "holdback"
 trigger1 = command = "y"
-trigger2 = command = "b"
-value = 0
-ctrl = 1
+value = 850
 
 [State 820, Solto]
 type = SelfState
@@ -2216,14 +2223,6 @@ velset = 0,0
 type = ChangeAnim2
 trigger1 = Time = 0
 value = 5030
-
-[State 832, Escape]
-type = SelfState
-triggerall = Time <= 7
-trigger1 = command = "y"
-trigger2 = command = "b"
-value = 0
-ctrl = 1
 
 [State 832, Solto]
 type = SelfState
@@ -15785,3 +15784,22 @@ xshear = -0.02 * max(-5, min(5, root,map(au_sil_x)))
 ignorehitpause = 1
 
 ; <<< aura_silhueta.py
+
+[Statedef 850]
+type = S
+physics = N
+movetype = I
+anim = 130
+ctrl = 0
+velset = -3,0
+
+[State 850, Frear]
+type = VelMul
+trigger1 = Time >= 4
+x = .72
+
+[State 850, Voltar]
+type = ChangeState
+trigger1 = Time >= 10
+value = 0
+ctrl = 1

@@ -7,6 +7,9 @@ pcall(require, "data.nazafight.telemetria")
 -- luta inteira: depois de cada super ela volta ao maximo no quadro seguinte. A vida continua normal.
 -- O motor roda o modo como 'versus' (placar, telas e pausa iguais); quem diz que e o super e a variavel abaixo.
 
+-- A regra e a barra devem estar ativas antes de o motor preparar a luta.
+modifyGameOption('Options.GuardBreak', true)
+
 local ligado = false
 
 main.t_itemname.supermode = function(t, item)

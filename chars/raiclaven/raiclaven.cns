@@ -1798,6 +1798,7 @@
 7930,80 = 7931,81
 7930,82 = 7931,83
 7930,84 = 7931,85
+9000,0 = 9000,2
 
 [Data]
 life = 1000
@@ -2947,7 +2948,7 @@ velset = 0,0
 ctrl = 0
 sprpriority = 2
 
-; Corte de Cabelo à Força: pega, segura, 3 pancadas e arremessa. Escape: y ou b no começo.
+; Corte de Cabelo à Força: pega, segura, 3 pancadas e arremessa.
 [State 810, som comum]
 type = PlaySnd
 trigger1 = Time = 0
@@ -2958,6 +2959,12 @@ value = F35,0
 type = VarSet
 trigger1 = Time = 0
 var(2) = command = "holdback"
+
+[State 810, Soltar antes do TargetBind]
+type = ChangeState
+trigger1 = NumTarget
+trigger1 = target,stateno = 850
+value = 850
 
 [State 810, Segura]
 type = TargetBind
@@ -3327,10 +3334,10 @@ value = 5940
 [State 820, Escape]
 type = SelfState
 triggerall = Time <= 7
+triggerall = enemynear,stateno = 810
+triggerall = command = "holdfwd" || command = "holdback"
 trigger1 = command = "y"
-trigger2 = command = "b"
-value = 0
-ctrl = 1
+value = 850
 
 [State 820, Solto]
 type = SelfState
@@ -3538,14 +3545,6 @@ velset = 0,0
 type = ChangeAnim2
 trigger1 = Time = 0
 value = 5030
-
-[State 832, Escape]
-type = SelfState
-triggerall = Time <= 7
-trigger1 = command = "y"
-trigger2 = command = "b"
-value = 0
-ctrl = 1
 
 [State 832, Solto]
 type = SelfState
@@ -18896,7 +18895,7 @@ velset = 0,0
 ctrl = 0
 sprpriority = 2
 
-; Lavagem: pega, segura, 2 pancadas e arremessa. Escape: y ou b no começo.
+; Lavagem: pega, segura, 2 pancadas e arremessa.
 [State 24110, Lado]
 type = VarSet
 trigger1 = Time = 0
@@ -19410,7 +19409,7 @@ velset = 0,0
 ctrl = 0
 sprpriority = 2
 
-; Transplante: pega, segura, 3 pancadas e arremessa. Escape: y ou b no começo.
+; Transplante: pega, segura, 3 pancadas e arremessa.
 [State 24210, Lado]
 type = VarSet
 trigger1 = Time = 0
@@ -20045,7 +20044,7 @@ velset = 0,0
 ctrl = 0
 sprpriority = 2
 
-; Cadeira Elétrica: pega, segura, 3 pancadas e arremessa. Escape: y ou b no começo.
+; Cadeira Elétrica: pega, segura, 3 pancadas e arremessa.
 [State 4710, Lado]
 type = VarSet
 trigger1 = Time = 0
@@ -21221,3 +21220,22 @@ xshear = -0.02 * max(-5, min(5, root,map(au_sil_x)))
 ignorehitpause = 1
 
 ; <<< aura_silhueta.py
+
+[Statedef 850]
+type = S
+physics = N
+movetype = I
+anim = 130
+ctrl = 0
+velset = -3,0
+
+[State 850, Frear]
+type = VelMul
+trigger1 = Time >= 4
+x = .72
+
+[State 850, Voltar]
+type = ChangeState
+trigger1 = Time >= 10
+value = 0
+ctrl = 1

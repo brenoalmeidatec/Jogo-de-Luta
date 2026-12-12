@@ -557,6 +557,8 @@ def main():
     import revisao_corpo, revisao_aura
     revisao_corpo.aplicar("raiclaven", SAIDA)
     revisao_aura.aplicar(SAIDA)
+    import sistema53
+    sistema53.aplicar(SAIDA)
     print(f"{len(s.lista)} sprites, {len(a.acoes)} ações em {SAIDA}")
 
 

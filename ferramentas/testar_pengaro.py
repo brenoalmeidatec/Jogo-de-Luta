@@ -27,7 +27,7 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
 IKEMEN_LINUX = "https://github.com/ikemen-engine/Ikemen-GO/releases/download/v1.0.0/Ikemen_GO-v1.0.0-linux.zip"
-INI_LINUX = {"MasterVolume": "0", "PauseMasterVolume": "0", "Fullscreen": "0", "VSync": "0"}  # = sandbox.INI_PADRAO
+INI_LINUX = {"GuardBreak": "1", "MasterVolume": "0", "PauseMasterVolume": "0", "Fullscreen": "0", "VSync": "0"}  # = sandbox.INI_PADRAO
 CMDS = ["x", "y", "a", "b", "c", "holdfwd", "holdback", "holdup", "holddown", "agarrao_whisky", "garrafa_x",
         "garrafa_y", "role_a", "role_b", "sombra_x", "sombra_y", "sombra_a", "sombra_b", "despertar", "FF", "rolar",
         "afastar", "golaco", "golpe_216", "golpe_246", "golpe_201", "golpe_231", "golpe_1400", "golpe_1401",

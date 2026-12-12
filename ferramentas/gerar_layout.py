@@ -81,11 +81,11 @@ POS = {
     "vida_p1": (128, 18), "vida_p2": (684, 18),
     "relogio": (640, 12),            # centro x, topo y da caixa do relogio (80 x 56)
     "face_p1": (16, 12), "face_p2": (1160, 12),      # canto da moldura (104 x 104)
-    "nome_p1": (140, 66), "nome_p2": (1140, 66),     # P1: x da esquerda; P2: x da direita; y = linha de base
+    "nome_p1": (148, 66), "nome_p2": (1132, 66),     # P1: x da esquerda; P2: x da direita; y = linha de base
     "vitoria_p1": (582, 54), "vitoria_p2": (684, 54),
     "poder_p1": (16, 688),           # canto da barra de poder (P1; a do P2 e o espelho)
     "round": (640, 300),
-    "combo": (40, 300),
+    "combo": (28, 184),
     # Titulo
     "logo": (446, 20),                # centro x e topo y do logo: no ceu da esquerda, sem tapar a Matriz e o Cristo
     "logo_larg": 640,                 # largura do logo na tela
@@ -571,7 +571,7 @@ HUD2 = {
     "face": 52,                       # moldura do retrato (2 px de anel + o rosto 100x100 em 1/4)
     "vida": (234, 14),                # barra de vida P1 (468 x 28 px), inclinada '/'
     "poder": (150, 10),               # trilho de poder (300 x 20 px)
-    "gema": 8, "gema_passo": 10,      # estoques (losangos)
+    "gema": 10, "gema_passo": 12,      # estoques (losangos)
     "relogio": (40, 28),              # caixa do relogio (80 x 56 px)
 }
 
@@ -623,8 +623,13 @@ def losango(n, corpo, luz, borda="noite"):
 
 def gema2(estado):
     n = HUD2["gema"]
-    return {"vazia": losango(n, "noite2", "aco3", "aco2"), "meia": losango(n, "mar_esc", "mar", "noite"),
-            "cheia": losango(n, "ouro", "giz", "fogo")}[estado]
+    gema = losango(n,"noite2","nevoa","aco3")
+    if estado == "meia":
+        gema.paste(losango(n,"mar","mar_cl").crop((0,n//2,n,n)),(0,n//2))
+    if estado == "cheia":
+        gema = losango(n,"ouro","giz","fogo")
+        ImageDraw.Draw(gema).line((2,4,7,4),fill=cor("giz"))
+    return gema
 
 
 def poder_sprites():
@@ -674,12 +679,12 @@ def relogio2():
     m2[:, :] = m
     img = pintar_painel(m, "noite", "aco3", "noite", luz="nevoa")
     a = arr(img)
-    a[h - 2, 6:w - 6] = cor("ouro")            # risco de ouro embaixo
+    a[h - 3:h - 1, 6:w - 6] = cor("ouro")            # risco de ouro embaixo
     return de_arr(a)
 
 
 def bolinha2(ganha):
-    return losango(7, "ouro", "giz", "fogo") if ganha else losango(7, "noite2", "aco3", "aco2")
+    return losango(9, "ouro", "giz", "fogo") if ganha else losango(9, "noite2", "aco3", "aco2")
 
 
 def letreiro2(texto, escala, corpo, luz, fundo_faixa=True):
@@ -1041,11 +1046,36 @@ def painel_menu2():
 # Montagem dos SFF: (grupo, numero, imagem logica, eixo logico x, eixo logico y)
 # Os eixos ficam em pixels logicos aqui e saem multiplicados por 4.
 # ----------------------------------------------------------------------------------------------------------
+def placa_vida(trilho, jogador):
+    w,h = trilho.size
+    placa = nova(w, 29)
+    d = ImageDraw.Draw(placa)
+    d.polygon([(0,h-3),(w-4,h-3),(w-12,28),(0,28)],fill=cor("noite"))
+    d.polygon([(0,h),(117,h),(110,27),(0,27)],fill=cor("noite2"))
+    for i in [0,4]:
+        d.polygon([(i,14),(i+2,14),(i+2,21),(i,25)],fill=cor(LADO[jogador][1]))
+    placa.alpha_composite(trilho)
+    return placa
+
+
+def pressao(tom):
+    img = nova(212,4)
+    d = ImageDraw.Draw(img)
+    for x in range(0,212, 53):
+        d.rectangle((x,0,x+50,3),fill=cor(tom))
+        if tom != "aco":
+            d.line((x,0,x+50,0),fill=cor("giz" if tom=="sangue" else "mar_cl"))
+    return img
+
+
 def sprites_fight():
     """HUD do estilo novo (grade 2x): trilhos inclinados, enchimentos, retrato, relogio, vitorias e letreiros."""
     s = []
     trilho, ench, _ = vida_sprites()
-    s += [(10, 0, trilho, 0, 0), (10, 1, espelhar(trilho), 0, 0)]
+    s += [(10, 0, placa_vida(trilho,1), 0, 0), (10, 1, espelhar(placa_vida(trilho,2)), 0, 0)]
+    for g,tom in enumerate(("aco","mar","sangue","fogo_cl"),15):
+        barra = pressao(tom)
+        s += [(g,0,barra,0,0),(g,1,espelhar(barra),0,0)]
     for g, k in [(11, "alta"), (12, "media"), (13, "baixa"), (14, "fantasma")]:
         s += [(g, 0, ench[k], 0, 0), (g, 1, espelhar(ench[k]), 0, 0)]
     compostos, cheio, pronto, _ = poder_sprites()
@@ -1694,7 +1724,7 @@ scale = 4
 ; abre junto do relogio: o motor prende o enchimento no 1o valor de range.x. Ouro > 50%, laranja 26-50%, vermelho <= 25%;
 ; o dano que ainda vai cair fica em branco.
 [Lifebar]
-mid.delay = 30
+mid.delay = 16
 """
     for j, (pos, sufixo) in enumerate([(v1, 0), (v2, 1)], start=1):
         ox, faixa = vida[j]
@@ -1711,6 +1741,24 @@ mid.delay = 30
 [Simul_4P Lifebar]
 [Turns Lifebar]
 [Tag Lifebar]
+
+; Pressao acumulada, inverso da reserva real do IKEMEN.
+[Guardbar]
+"""
+    for j,x,faixa in [(1,144,"0,423"),(2,712,"423,0")]:
+        t += f"""p{j}.pos = {x},68
+p{j}.range.x = {faixa}
+p{j}.invertfill = 1
+p{j}.bg0.spr = 15,{j-1}
+p{j}.front.spr = 16,{j-1}
+p{j}.front67.anim = {700+j}
+"""
+    t += """
+[Simul Guardbar]
+[Simul_3P Guardbar]
+[Simul_4P Guardbar]
+[Turns Guardbar]
+[Tag Guardbar]
 
 ; Poder: trilho fino azul + 3 losangos de estoque (vazio -> enchendo -> pronto, em ouro). levelbars = enche de novo
 ; a cada estoque; com 3 estoques a barra fica de ouro.
@@ -1830,10 +1878,12 @@ useiconupto = 4
     t += "\n[Begin Action 620]\n"
     for q, tm in enumerate([6, 5, 5, 6, 6, -1]):
         t += f"62,{q}, 0,0, {tm}\n"
+    for j in (1,2):
+        t += f"\n[Begin Action {700+j}]\n17,{j-1}, 0,0, 12\n18,{j-1}, 0,0, 6\n"
     return hud_por_cima(t)
 
 
-HUD_POR_CIMA = ("Lifebar", "Powerbar", "Face", "Name", "Time", "Combo", "WinIcon")
+HUD_POR_CIMA = ("Guardbar", "Lifebar", "Powerbar", "Face", "Name", "Time", "Combo", "WinIcon")
 
 
 def hud_por_cima(t):
