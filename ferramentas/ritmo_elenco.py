@@ -59,7 +59,11 @@ def ajustar_air(bloco, numero, volta, preparo, nome):
         volta = sum(int(l[2]) for _, l in depois)
     contato = "".join(quadros[i][0] + quadros[i][1][0] + "\n" for i in ativos)
     # Recolher logo o membro quando a primeira pose de volta repete o contato.
-    if (nome, numero) in (("gutto", 245), ("gbzin", 210)):
+    if (nome, numero) == ("gbzin", 210):
+        # Os dois desenhos centrais da volta sao identicos.
+        retorno = (distribuir(depois[:1], 1, 2) + distribuir(depois[1:-1], 2, 9)
+                   + distribuir(depois[-1:], 1, volta-11))
+    elif (nome, numero) == ("gutto", 245):
         retorno = distribuir(depois[:1], 1, 2) + distribuir(depois[1:], 3, volta-2)
     else:
         retorno = distribuir(depois, 4, volta)
