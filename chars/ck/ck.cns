@@ -1702,6 +1702,69 @@
 57534,65002 = 901,0
 57534,65003 = 901,0
 57534,65004 = 903,0
+7900,0 = 1003,0
+7900,1 = 1003,0
+7900,2 = 1003,0
+7900,3 = 1006,0
+7900,4 = 1006,0
+7900,5 = 981,0
+7900,6 = 981,0
+7900,7 = 845,0
+7900,8 = 845,0
+7900,9 = 853,0
+7900,10 = 853,0
+7900,11 = 989,0
+7900,12 = 989,0
+7900,13 = 981,0
+7900,14 = 981,0
+7900,15 = 998,0
+7900,16 = 998,0
+7900,17 = 853,0
+7900,18 = 853,0
+7900,19 = 7880,1
+7900,20 = 7880,1
+7900,21 = 7880,1
+7900,22 = 7870,1
+7900,23 = 7870,1
+7900,24 = 7870,1
+7900,25 = 877,0
+7900,26 = 835,0
+7900,27 = 835,0
+7900,28 = 835,0
+7900,29 = 835,0
+7900,30 = 835,0
+7900,31 = 1003,0
+7900,32 = 1003,0
+7900,33 = 1003,0
+7900,34 = 966,0
+7900,35 = 973,0
+7900,36 = 845,0
+7900,37 = 973,0
+7900,38 = 973,0
+7900,39 = 844,0
+7900,40 = 844,0
+7900,41 = 1022,0
+7900,42 = 1022,0
+7900,43 = 885,0
+7900,44 = 885,0
+7900,45 = 893,0
+7900,59 = 742,0
+7900,60 = 742,0
+7900,61 = 667,0
+7900,62 = 667,0
+7900,63 = 667,0
+7900,64 = 690,0
+7900,65 = 690,0
+7900,66 = 688,0
+7900,67 = 688,0
+7900,68 = 688,0
+7900,69 = 688,0
+7900,70 = 689,0
+7900,71 = 692,0
+7900,72 = 692,0
+7900,73 = 692,0
+7900,74 = 694,0
+7900,75 = 694,0
 
 [Data]
 life = 1000
@@ -8080,6 +8143,34 @@ anim = 2000
 velset = 0,0
 
 ; Cena da transformação (issue #49): ferramentas/cena_transformacao.py
+[State 2000, Detalhe 12]
+type = Explod
+triggerall = Anim = 2000
+trigger1 = AnimElem = 12
+anim = 28610
+postype = p1
+pos = 0,0
+bindtime = -1
+scale = .333333,.333333
+removetime = -2
+removeongethit = 1
+pausemovetime = 150
+sprpriority = 3
+
+[State 2000, Detalhe 14]
+type = Explod
+triggerall = Anim = 2000
+trigger1 = AnimElem = 14
+anim = 28611
+postype = p1
+pos = 0,0
+bindtime = -1
+scale = .333333,.333333
+removetime = -2
+removeongethit = 1
+pausemovetime = 150
+sprpriority = 3
+
 [State 2000, som assinatura]
 type = PlaySnd
 trigger1 = Time = 2
@@ -10444,6 +10535,48 @@ ctrl = 1
 sprpriority = 2
 anim = 765
 velset = 0,0
+
+[State 765, Detalhe 1]
+type = Explod
+triggerall = Anim = 765
+trigger1 = AnimElem = 1
+anim = 28600
+postype = p1
+pos = 0,0
+bindtime = -1
+scale = .333333,.333333
+removetime = -2
+removeongethit = 1
+pausemovetime = 150
+sprpriority = 3
+
+[State 765, Detalhe 3]
+type = Explod
+triggerall = Anim = 765
+trigger1 = AnimElem = 3
+anim = 28601
+postype = p1
+pos = 0,0
+bindtime = -1
+scale = .333333,.333333
+removetime = -2
+removeongethit = 1
+pausemovetime = 150
+sprpriority = 3
+
+[State 765, Detalhe 4]
+type = Explod
+triggerall = Anim = 765
+trigger1 = AnimElem = 4
+anim = 28602
+postype = p1
+pos = 0,0
+bindtime = -1
+scale = .333333,.333333
+removetime = -2
+removeongethit = 1
+pausemovetime = 150
+sprpriority = 3
 
 [State 765, som comum]
 type = PlaySnd
