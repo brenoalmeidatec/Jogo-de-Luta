@@ -76,6 +76,12 @@ if __name__ == '__main__':
         gif.append(f)
     gif[0].save(raiz/'guarda.gif',save_all=True,append_images=gif[1:],duration=50,loop=0)
     camera.__file__ = original
+    amostras = []
     for chefe in (False,True):
         frames,_ = camera.filmar(Path('chars'),'pengaro',False,roteiro=Entrada(chefe))
         frames[-1].save(raiz/('chefe.png' if chefe else 'secreto.png'))
+        # A área após o nome só deve conter letras claras no chefe.
+        placa = frames[-1].crop((266,48,360,67))
+        amostras.append(sum(1 for r,g,b in placa.getdata() if min(r,g,b)>180))
+    print('Pixels claros na marca do chefe',amostras)
+    assert amostras[0] == 0 and amostras[1] > 30

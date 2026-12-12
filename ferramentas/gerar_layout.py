@@ -82,7 +82,7 @@ POS = {
     "relogio": (640, 12),            # centro x, topo y da caixa do relogio (80 x 56)
     "face_p1": (16, 12), "face_p2": (1160, 12),      # canto da moldura (104 x 104)
     "nome_p1": (148, 66), "nome_p2": (1132, 66),     # P1: x da esquerda; P2: x da direita; y = linha de base
-    "vitoria_p1": (582, 54), "vitoria_p2": (684, 54),
+    "vitoria_p1": (560, 54), "vitoria_p2": (718, 54),
     "poder_p1": (16, 688),           # canto da barra de poder (P1; a do P2 e o espelho)
     "round": (640, 300),
     "combo": (28, 184),

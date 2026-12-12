@@ -253,7 +253,7 @@ draw.text = "EMPATE"
 ; Vitorias: losangos junto do relogio; escuro = falta ganhar, ouro = round ganho.
 [WinIcon]
 useiconupto = 4
-p1.pos = 582,54
+p1.pos = 560,54
 p1.iconoffset = -18,0
 p1.bg0.spr = 50,0
 p1.bg0.layerno = 2
@@ -279,7 +279,7 @@ p1.clutch.spr = 50,1
 p1.clutch.layerno = 2
 p1.counter.font = 3,0,1
 p1.counter.layerno = 2
-p2.pos = 684,54
+p2.pos = 718,54
 p2.iconoffset = 18,0
 p2.bg0.spr = 50,0
 p2.bg0.layerno = 2

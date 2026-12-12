@@ -157,7 +157,7 @@ flag = intro
 [State -2, Breu - nome exclusivo da final]
 type = ModifyPlayer
 trigger1 = map(chefe_final) && AILevel > 0 && !IsHelper && RoundState < 2
-displayname = "PENGARÓ CHEFE"
+lifebarname = "PENGARÓ CHEFE"
 
 [State -2, Breu - defesa]
 type = DefenceMulSet
