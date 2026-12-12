@@ -21,12 +21,31 @@ class Roteiro:
         marca = "[Statedef -1]"
         trecho = """
 [State -1, Ensaio de poses]
+type = ChangeState
+trigger1 = map(ensaio) > 0 && StateNo != 29990
+value = 29990
+
+"""
+        cmd.write_text(texto.replace(marca, marca + "\n" + trecho, 1), encoding="utf8")
+        with (copia / "chars/ck/ck.cns").open("a", encoding="utf8") as estados:
+            estados.write("""
+[Statedef 29990]
+type = S
+physics = N
+movetype = I
+ctrl = 0
+velset = 0,0
+
+[State 29990, Pose]
 type = ChangeAnim
 trigger1 = map(ensaio) > 0
 value = map(ensaio) - 1
 
-"""
-        cmd.write_text(texto.replace(marca, marca + "\n" + trecho, 1), encoding="utf8")
+[State 29990, Recuperou]
+type = ChangeAnim
+trigger1 = AnimTime = 0 && Anim != 0
+value = 0
+""")
         self.inicios = {}
         t = 55
         eventos = []
