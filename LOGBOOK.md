@@ -3388,3 +3388,14 @@ pendencias e historica. Pausas em especiais e deslocamento manual continuam fora
 
 Execucao 48911126497 no Linux. Teste de caixas e tempos contra a versao anterior, captura
 das duas formas (apenas a despertada do CK) e 1396 verificacoes de combate aprovadas.
+
+## 2026-12-12 — #53 e #54, primeira integração de combate e HUD
+
+Na mugen, sobre a91311c. [Comparações, regras, números e pendências](previas-sistema53/README.md).
+
+- Os seis geradores agora aplicam sistema53.py depois da aura. Agarrão comum permite frente/trás + Y, com recuo dos dois. O de comando não quebra. Ajustes de pulo, pulinho e passo para trás. Guarda do IKEMEN ligada no motif.
+- A barra sob a vida mostra pressão e avisa risco. Fundo dos nomes, relógio, vitórias, dano recente, posição do combo, estoques e retratos revistos em gerar_layout.py. O HUD usa lifebarname para distinguir o chefe.
+- A seleção com Start e a última vaga de CPU da final usam mapas distintos. A transformação da final não pode zerar var(20) durante a intro. No HUD, o rosto normal do Pengaró com canto violeta é provisório até o aval do Breu. Não foram refeitas folhas da versão descartada.
+- IKEMEN v1.0.0 remoto em Linux. Suíte dos seis em c9a3d2a com 1.510 verificações e zero falhas. Depois dos ajustes de abertura e HUD, entrada e guarda em b2d2937 passaram, inclusive a distinção visual do chefe. Teste isolado de 48 combinações do módulo em Lua. Modelo dos seis sem avisos em 12 golpes e 21 itens de corpo por lutador. Validador do layout com 616 sprites.
+- Ninguém jogou aqui no notebook. A gravação usa partida rápida com os mapas injetados. Ainda faltam a campanha completa, a medição dos bônus de chefe, as poses e as demais provas descritas no relatório. Sem números de desempenho do i5 integrado.
+- Conferência binária contra a91311c nos seis SFF preservou os 54.943 registros e os dados dos sprites antigos. Cada arquivo ganhou apenas um retrato 9000,2. As animações AIR não mudaram neste lote.
