@@ -796,6 +796,8 @@ do
   ativo = (LUTADOR == "hazaki")
   -- janela 40: o jab duplo (301) so continua depois do 2o jab
   corrente("x (jab, jab duplo, cutucao, tapa)", "x", {200, 200}, {301, 302, 303}, 28, 40)
+  corrente("y perto (cotovelo)", "y", {215, 215}, {311, 312, 313}, 5)
+  corrente("b perto (joelho)", "b", {245, 245}, {331, 332, 333}, 5)
   corrente("y (soco reto, cruzado, cotovelada, punho curto)", "y", {210, 210}, {311, 312, 313})
   corrente("a (chute baixo, cintura, alto, tesoura)", "a", {230, 230}, {321, 322, 323})
   corrente("b (lateral, giratorio, gancho, machado)", "b", {240, 240}, {331, 332, 333})

@@ -683,6 +683,21 @@
 57520,2 = 57521,2
 57520,3 = 57521,3
 57520,4 = 57521,4
+57536,0 = 21039,0
+57536,1 = 21038,0
+57536,2 = 21037,0
+57536,3 = 21036,0
+57536,4 = 21035,0
+57536,5 = 21034,0
+57536,6 = 21033,0
+57536,7 = 21032,0
+57536,8 = 21227,0
+57536,9 = 21044,0
+57536,10 = 21041,0
+57536,11 = 21041,0
+57536,12 = 21512,0
+57536,13 = 21041,0
+57536,14 = 21040,0
 
 [Data]
 life = 900
@@ -894,6 +909,53 @@ trigger1 = AnimTime = 0
 value = 0
 ctrl = 1
 
+[Statedef 215]
+type = S
+movetype = A
+physics = S
+ctrl = 0
+sprpriority = 2
+anim = 215
+juggle = 2
+velset = 0,0
+
+[State 215, som vento]
+type = PlaySnd
+trigger1 = Time = 0
+value = F40,1
+; som: fim
+
+[State 215, Golpe]
+type = HitDef
+trigger1 = Time = 4
+attr = S, NA
+damage = 55, 0
+animtype = Light
+guardflag = MA
+hitflag = MAF
+priority = 4, Hit
+pausetime = 11, 11
+guard.pausetime = 9, 9
+sparkxy = -8, -80
+sparkno = S9207
+guard.sparkno = S9216
+sparkscale = 1.1, 1.1
+guard.sparkscale = .9, .9
+hitsound = S51,2 ; som:F5,2
+guardsound = F6,0
+ground.type = High
+ground.slidetime = 6
+ground.hittime = 16
+guard.hittime = 14
+ground.velocity = -4
+air.velocity = -2,-4
+
+[State 215, Fim]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
 [Statedef 210]
 type = S
 movetype = A
@@ -993,6 +1055,56 @@ ground.velocity = -2.5
 air.velocity = -1.4,-3
 
 [State 230, Fim]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+[Statedef 245]
+type = S
+movetype = A
+physics = S
+ctrl = 0
+sprpriority = 2
+anim = 245
+juggle = 2
+velset = 0,0
+
+[State 245, som vento]
+type = PlaySnd
+trigger1 = Time = 0
+value = F40,3
+; som: fim
+
+[State 245, Golpe]
+type = HitDef
+trigger1 = Time = 5
+attr = S, NA
+damage = 60, 0
+envshake.time = 6
+envshake.freq = 150
+envshake.ampl = -2
+animtype = Medium
+guardflag = MA
+hitflag = MAF
+priority = 4, Hit
+pausetime = 11, 11
+guard.pausetime = 9, 9
+sparkxy = -8, -59
+sparkno = S9207
+guard.sparkno = S9216
+sparkscale = 1.1, 1.1
+guard.sparkscale = .9, .9
+hitsound = S52,2 ; som:F5,2
+guardsound = F6,0
+ground.type = High
+ground.slidetime = 6
+ground.hittime = 17
+guard.hittime = 15
+ground.velocity = -5
+air.velocity = -2,-4
+
+[State 245, Fim]
 type = ChangeState
 trigger1 = AnimTime = 0
 value = 0

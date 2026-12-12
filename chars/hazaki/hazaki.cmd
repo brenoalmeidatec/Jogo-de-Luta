@@ -275,7 +275,7 @@ trigger1 = ctrl
 [State -1, Pode cancelar]
 type = VarSet
 trigger1 = 1
-var(1) = ctrl || ((stateno = 200 || stateno = 210 || stateno = 230 || stateno = 240 || stateno = 400 || stateno = 430 || stateno = 201 || stateno = 301 || stateno = 311 || stateno = 321 || stateno = 331 || stateno = 340 || stateno = 342 || stateno = 344 || stateno = 346) && movecontact && movecontact <= 8) || ((stateno = 410 || stateno = 216 || stateno = 302 || stateno = 312 || stateno = 322 || stateno = 332) && movehit && movehit <= 8)
+var(1) = ctrl || ((stateno = 200 || stateno = 210 || stateno = 215 || stateno = 230 || stateno = 240 || stateno = 245 || stateno = 400 || stateno = 430 || stateno = 201 || stateno = 301 || stateno = 311 || stateno = 321 || stateno = 331 || stateno = 340 || stateno = 342 || stateno = 344 || stateno = 346) && movecontact && movecontact <= 8) || ((stateno = 410 || stateno = 216 || stateno = 302 || stateno = 312 || stateno = 322 || stateno = 332) && movehit && movehit <= 8)
 
 [State -1, Rapidinho da Quebrada]
 type = ChangeState
@@ -697,7 +697,7 @@ value = 311
 triggerall = command = "y"
 triggerall = command != "holddown"
 triggerall = statetype = S
-trigger1 = stateno = 210 && movecontact
+trigger1 = (stateno = 210 || stateno = 215) && movecontact
 
 [State -1, Corrente a: final]
 type = ChangeState
@@ -751,7 +751,7 @@ value = 331
 triggerall = command = "b"
 triggerall = command != "holddown"
 triggerall = statetype = S
-trigger1 = stateno = 240 && movecontact
+trigger1 = (stateno = 240 || stateno = 245) && movecontact
 
 [State -1, Cotovelo de Faixa]
 type = ChangeState
@@ -864,12 +864,30 @@ triggerall = command != "holddown"
 triggerall = statetype = S
 trigger1 = ctrl
 
+[State -1, Forte curto 215]
+type = ChangeState
+value = 215
+triggerall = var(20) <= 0
+triggerall = command = "y"
+triggerall = statetype = S
+triggerall = p2bodydist x < 14
+trigger1 = ctrl
+
 [State -1, Soco reto]
 type = ChangeState
 triggerall = var(20) <= 0
 value = 210
 triggerall = command = "y"
 triggerall = statetype = S
+trigger1 = ctrl
+
+[State -1, Forte curto 245]
+type = ChangeState
+value = 245
+triggerall = var(20) <= 0
+triggerall = command = "b"
+triggerall = statetype = S
+triggerall = p2bodydist x < 14
 trigger1 = ctrl
 
 [State -1, Chute lateral]
