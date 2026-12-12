@@ -1370,6 +1370,8 @@ def main():
     falas_vitoria.aplicar("hazaki", SAIDA)
     import agachamento_elenco
     agachamento_elenco.aplicar("hazaki", SAIDA)
+    import ritmo_elenco
+    ritmo_elenco.aplicar("hazaki", SAIDA)
     print(f"{gravados} sprites no .sff (de {len(s.lista)} carregados), {len(a.acoes)} ações em {SAIDA}")
     if "--contato" in sys.argv:
         contato(Path(sys.argv[sys.argv.index("--contato") + 1]), s)
