@@ -662,8 +662,8 @@ hitsound = S51,0 ; som:F5,0
 guardsound = F6,0
 ground.type = High
 ground.slidetime = 5
-ground.hittime = 21
-guard.hittime = 16 ; mecanica 25/11
+ground.hittime = 16
+guard.hittime = 15
 ground.velocity = -4
 air.velocity = -1.4,-3
 
@@ -723,8 +723,8 @@ hitsound = S51,2 ; som:F5,2
 guardsound = F6,0
 ground.type = High
 ground.slidetime = 7
-ground.hittime = 30
-guard.hittime = 25 ; mecanica 25/11
+ground.hittime = 23
+guard.hittime = 21
 ground.velocity = -6
 air.velocity = -1.4,-3
 
@@ -763,7 +763,7 @@ x = 4
 
 [State 215, Golpe]
 type = HitDef
-trigger1 = Time = 7
+trigger1 = Time = 4
 attr = S, NA
 damage = 86, 0 ; normais proprios base 80,0
 envshake.time = 6
@@ -784,8 +784,8 @@ hitsound = S51,2 ; som:F5,2
 guardsound = F6,0
 ground.type = High
 ground.slidetime = 7
-ground.hittime = 30
-guard.hittime = 25 ; mecanica 25/11
+ground.hittime = 21
+guard.hittime = 19
 ground.velocity = -5
 air.velocity = -1.4,-3
 
@@ -847,8 +847,8 @@ hitsound = S52,0 ; som:F5,0
 guardsound = F6,0
 ground.type = High
 ground.slidetime = 5
-ground.hittime = 21
-guard.hittime = 16 ; mecanica 25/11
+ground.hittime = 18
+guard.hittime = 17
 ground.velocity = -4
 air.velocity = -1.4,-3
 
@@ -903,8 +903,8 @@ hitsound = S52,2 ; som:F5,2
 guardsound = F6,0
 ground.type = High
 ground.slidetime = 8
-ground.hittime = 32
-guard.hittime = 27 ; mecanica 25/11
+ground.hittime = 24
+guard.hittime = 22
 ground.velocity = -7
 air.velocity = -1.4,-3
 
@@ -938,7 +938,7 @@ value = 10245
 
 [State 245, Golpe]
 type = HitDef
-trigger1 = Time = 7
+trigger1 = Time = 5
 attr = S, NA
 damage = 92, 0 ; normais proprios base 85,0
 envshake.time = 6
@@ -959,8 +959,8 @@ hitsound = S52,2 ; som:F5,2
 guardsound = F6,0
 ground.type = High
 ground.slidetime = 7
-ground.hittime = 30
-guard.hittime = 25 ; mecanica 25/11
+ground.hittime = 22
+guard.hittime = 20
 ground.velocity = -5
 air.velocity = -1.4,-3
 
@@ -1021,7 +1021,7 @@ guardsound = F6,0
 ground.type = High
 ground.slidetime = 5
 ground.hittime = 18
-guard.hittime = 24 ; mecanica 25/11
+guard.hittime = 37
 ground.velocity = -7,-5
 air.velocity = -5,-5
 fall = 1
@@ -1080,8 +1080,8 @@ hitsound = S51,0 ; som:F5,0
 guardsound = F6,0
 ground.type = Low
 ground.slidetime = 5
-ground.hittime = 20
-guard.hittime = 15 ; mecanica 25/11
+ground.hittime = 16
+guard.hittime = 15
 ground.velocity = -4
 air.velocity = -1.4,-3
 
@@ -1136,8 +1136,8 @@ hitsound = S51,2 ; som:F5,2
 guardsound = F6,0
 ground.type = High
 ground.slidetime = 5
-ground.hittime = 30
-guard.hittime = 25 ; mecanica 25/11
+ground.hittime = 24
+guard.hittime = 23
 ground.velocity = -3
 air.velocity = -2,-7
 
@@ -1199,7 +1199,8 @@ hitsound = S52,0 ; som:F5,0
 guardsound = F6,0
 ground.type = Low
 ground.slidetime = 5
-ground.hittime = 21
+ground.hittime = 18
+guard.hittime = 17
 ground.velocity = -4
 air.velocity = -1.4,-3
 
@@ -1255,7 +1256,7 @@ guardsound = F6,0
 ground.type = Trip
 ground.slidetime = 5
 ground.hittime = 18
-guard.hittime = 26 ; mecanica 25/11
+guard.hittime = 20
 ground.velocity = -3,-2
 air.velocity = -3,-2
 fall = 1
