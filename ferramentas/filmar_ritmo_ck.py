@@ -15,8 +15,15 @@ CENAS = [
 
 
 class Roteiro:
+    def __init__(self, nome):
+        self.nome = nome
+        self.cenas = list(CENAS if nome == "ck" else CENAS[:12])
+        if nome == "hazaki":
+            self.cenas[1] = (215, 32, "Cotovelo de perto")
+            self.cenas.insert(2, (245, 32, "Joelhada de perto"))
+
     def configurar(self, copia, gancho, isolar):
-        cmd = copia / "chars/ck/ck.cmd"
+        cmd = copia / f"chars/{self.nome}/{self.nome}.cmd"
         texto = cmd.read_text(encoding="utf8")
         marca = "[Statedef -1]"
         trecho = """
@@ -27,7 +34,7 @@ value = 29990
 
 """
         cmd.write_text(texto.replace(marca, marca + "\n" + trecho, 1), encoding="utf8")
-        with (copia / "chars/ck/ck.cns").open("a", encoding="utf8") as estados:
+        with (copia / f"chars/{self.nome}/{self.nome}.cns").open("a", encoding="utf8") as estados:
             estados.write("""
 [Statedef 29990]
 type = S
@@ -49,9 +56,14 @@ value = 0
         self.inicios = {}
         t = 55
         eventos = []
-        for numero, duracao, _ in CENAS:
-            self.inicios[numero] = t
-            eventos.append(f"[{t}]={numero+1}")
+        air = cmd.with_suffix(".air").read_text(encoding="utf8")
+        for numero, duracao, _ in self.cenas:
+            # Antes dos fortes curtos, o mesmo botao soltava o ataque distante.
+            exibido = numero
+            if self.nome == "hazaki" and numero in (215, 245) and f"[Begin Action {numero}]" not in air:
+                exibido -= 5
+            self.inicios[t] = exibido
+            eventos.append(f"[{t}]={exibido+1}")
             eventos.append(f"[{t+duracao}]=1")
             t += duracao+7
         codigo = "local eventos = {" + ",".join(eventos) + "}\n"
@@ -62,20 +74,23 @@ value = 0
         pass
 
     def validar(self, estados):
-        for numero, t in self.inicios.items():
+        for t, numero in self.inicios.items():
             assert numero in [e[1] for e in estados[t:t+5]], (numero, estados[t:t+5])
 
 
 def main():
     antes, depois, destino = map(Path, sys.argv[1:4])
     destino.mkdir(exist_ok=True, parents=True)
-    roteiro = Roteiro()
-    a, _ = filmar(antes, "ck", False, roteiro=roteiro)
-    b, _ = filmar(depois, "ck", False, roteiro=roteiro)
-    for nome, cenas in [("golpes", CENAS[:6]), ("reacoes", CENAS[6:])]:
+    lutador = sys.argv[4] if len(sys.argv) > 4 else "ck"
+    roteiro = Roteiro(lutador)
+    a, _ = filmar(antes, lutador, False, roteiro=roteiro)
+    b, _ = filmar(depois, lutador, False, roteiro=roteiro)
+    corte = 7 if lutador == "hazaki" else 6
+    inicio = dict(zip([n for n, _, _ in roteiro.cenas], roteiro.inicios))
+    for nome, cenas in [("golpes", roteiro.cenas[:corte]), ("reacoes", roteiro.cenas[corte:])]:
         frames = []
         for numero, duracao, titulo in cenas:
-            t = roteiro.inicios[numero]
+            t = inicio[numero]
             for i in range(t, t+duracao+5, 2):
                 img = Image.new("RGB", (644, 312), "#171c29")
                 draw = ImageDraw.Draw(img)

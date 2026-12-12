@@ -18,15 +18,29 @@ jobs:
           sparse-checkout: |
             chars/${{ matrix.lutador }}
             chars/hazaki
+            chars/gbzin
             ferramentas/robo
             motif/nazafight
       - run: |
           sudo apt-get update -qq
-          sudo apt-get install -y xvfb xauth libgl1-mesa-dri libopenal1 libglfw3 libasound2 libdecor-0-0
+          sudo apt-get install -y xvfb xauth xdotool libgl1-mesa-dri libopenal1 libglfw3 libasound2 libdecor-0-0
       - run: python3 ferramentas/vantagem.py ${{ matrix.lutador }} --estados 200,210,215,230,240,245,400,410,430,440,260 --json resultado/${{ matrix.lutador }}.json
       - uses: actions/upload-artifact@v4
         with:
           name: vantagem-${{ matrix.lutador }}
           path: resultado/
+      - uses: actions/checkout@v4
+        with:
+          ref: 00ae68ed252e2144998e235b37d0f4e209380e46
+          path: antes
+          sparse-checkout: |
+            chars/${{ matrix.lutador }}
+            chars/hazaki
+            chars/gbzin
+      - run: python3 -m pip install pillow
+      - run: xvfb-run -a -s '-screen 0 1280x720x24' python3 ferramentas/filmar_ritmo_ck.py antes/chars chars previa ${{ matrix.lutador }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: previa-${{ matrix.lutador }}
+          path: previa/
       - run: python3 ferramentas/testar_pengaro.py --linux --lutador ${{ matrix.lutador }}
-
