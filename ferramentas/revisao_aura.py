@@ -53,4 +53,7 @@ def aplicar(pasta):
             assert trocas == 1, (ar.nome,n,base)
     ar.air = ar.air.rstrip()+'\n\n; aura sincronizada 12\n'
     ar.gravar(novos)
+    from costuras_elenco import ACABAMENTO
+    from revisao_corpo import acabamento
+    acabamento(pasta, ACABAMENTO[ar.nome])
     print(ar.nome,len(novos),flush=True)

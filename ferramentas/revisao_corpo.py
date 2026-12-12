@@ -249,6 +249,24 @@ def aplicar(nome, pasta):
     print(nome,reparos,len(mapa),len(novos),flush=True)
 
 
+def acabamento(pasta, chaves):
+    """Falhas adjacentes aparecem depois de recompor as maiores."""
+    from regua_sff import rachaduras
+    ar = Arquivo(pasta)
+    pendentes = set(chaves)
+    originais = {k: np.asarray(ar.ler(k)[0]) for k in pendentes}
+    for _ in range(10):
+        if not pendentes:
+            break
+        ar.costuras(pendentes)
+        pendentes = {k for k in pendentes if rachaduras(np.asarray(ar.ler(k)[0])).any()}
+    assert not pendentes, pendentes
+    for k,original in originais.items():
+        opaco = original[:,:,3]>0
+        assert np.array_equal(original[opaco],np.asarray(ar.ler(k)[0])[opaco])
+    ar.base.with_suffix('.sff').write_bytes(ar.dados)
+
+
 if __name__ == '__main__':
     import sys
     for nome in sys.argv[1:] or NOMES:

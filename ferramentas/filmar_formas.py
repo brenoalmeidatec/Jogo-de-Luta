@@ -21,6 +21,16 @@ class Revisao(Roteiro):
 
     def configurar(self,copia,gancho,isolar):
         total, texto = super().configurar(copia,gancho,isolar)
+        cmd = copia/f"chars/{self.nome}/{self.nome}.cns"
+        trecho = """[Statedef -2]
+
+[State -2, Oculta barras na previa]
+type = AssertSpecial
+trigger1 = 1
+flag = nobardisplay
+ignorehitpause = 1
+"""
+        cmd.write_text(cmd.read_text('utf8').replace('[Statedef -2]',trecho,1),'utf8')
         return total,texto.replace(' .. anim());',' .. anim() .. " " .. var(20));')
 
     def validar(self,estados):

@@ -32,7 +32,8 @@ jobs:
             chars/${{ matrix.lutador }}
             chars/hazaki
             chars/gbzin
-      - run: python3 -m pip install pillow
+      - run: python3 -m pip install pillow 'numpy<2' opencv-python-headless==4.10.0.84
+      - run: python3 ferramentas/testar_revisao.py antes/chars chars ${{ matrix.lutador }}
       - run: xvfb-run -a -s '-screen 0 1280x720x24' python3 ferramentas/filmar_formas.py antes/chars chars previa ${{ matrix.lutador }}
       - uses: actions/upload-artifact@v4
         with:
