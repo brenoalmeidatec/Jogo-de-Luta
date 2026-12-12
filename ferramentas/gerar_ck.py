@@ -1218,6 +1218,8 @@ def main():
     ritmo_ck.aplicar(SAIDA)
     import ck_reacoes
     ck_reacoes.aplicar(SAIDA)
+    import ck_eixos
+    ck_eixos.aplicar(SAIDA)
     print(f"{len(s.lista)} sprites, {len(a.acoes)} ações em {SAIDA}")
 
 

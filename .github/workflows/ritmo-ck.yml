@@ -1,7 +1,7 @@
 name: Ritmo do CK
 on:
   push:
-    branches: [codex/ck-ritmo]
+    branches: [codex/ck-ritmo, codex/ck-eixos]
 permissions:
   contents: read
 jobs:
@@ -38,7 +38,7 @@ jobs:
             motif/nazafight
       - uses: actions/checkout@v4
         with:
-          ref: 00ae68ed252e2144998e235b37d0f4e209380e46
+          ref: 490c7311a3f56a8d6b2edb56ea11997a976cbe5e
           path: antes
           sparse-checkout: |
             chars/ck

@@ -90,7 +90,10 @@ def filmar(chars, lutador, despertado, combate=False, isolar_tenis=False, roteir
                     recorte = captura.crop((int(w*.08), int(h*.24), int(w*.90), int(h*.99)))
                     if getattr(roteiro, "tela_inteira", False):
                         recorte = captura.crop((int(w*.07), 0, int(w*.94), int(h*.98)))
-                    quadros.append(recorte.resize((480, 290), Image.Resampling.NEAREST))
+                    if hasattr(roteiro, "enquadrar"):
+                        quadros.append(roteiro.enquadrar(captura))
+                    else:
+                        quadros.append(recorte.resize((480, 290), Image.Resampling.NEAREST))
                 else:
                     quadros.append(recorte.resize((320, 290), Image.Resampling.NEAREST))
                 if roteiro:

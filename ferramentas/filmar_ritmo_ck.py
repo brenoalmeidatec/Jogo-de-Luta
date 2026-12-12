@@ -18,11 +18,38 @@ class Roteiro:
     def __init__(self, nome):
         self.nome = nome
         self.cenas = list(CENAS if nome == "ck" else CENAS[:12])
+        if nome == "ck":
+            self.cenas = [(20, 30, "Avanco"), (21, 30, "Recuo"), (100, 30, "Corrida"),
+                          (700, 32, "Rolamento"), (1701, 46, "Esquiva e contra-ataque"),
+                          (5000, 16, "Impacto alto"), (5010, 16, "Impacto medio"),
+                          (5020, 16, "Impacto baixo"), (5030, 14, "Impacto no ar"),
+                          (5040, 12, "Queda"), (5120, 28, "Levantar")]
         if nome == "hazaki":
             self.cenas[1] = (215, 32, "Cotovelo de perto")
             self.cenas.insert(2, (245, 32, "Joelhada de perto"))
 
+    @staticmethod
+    def enquadrar(captura):
+        # Um recorte no espaco da janela. Escala uniforme, sem achatar o corpo.
+        w, h = captura.size
+        lado = min(w, int(h*.91))
+        x = max(0, min(w-lado, int(w*.325)-lado//2))
+        return captura.crop((x,h-lado,x+lado,h)).resize((352,352),Image.Resampling.NEAREST)
+
     def configurar(self, copia, gancho, isolar):
+        rival = "gbzin" if self.nome == "hazaki" else "hazaki"
+        cns = copia / f"chars/{rival}/{rival}.cns"
+        invisivel = """
+[State -2, Ocultar apenas na filmagem]
+type = AssertSpecial
+trigger1 = 1
+flag = invisible
+flag2 = noshadow
+ignorehitpause = 1
+"""
+        s = cns.read_text(encoding="utf8")
+        assert "[Statedef -2]" in s
+        cns.write_text(s.replace("[Statedef -2]", "[Statedef -2]"+invisivel, 1), encoding="utf8")
         cmd = copia / f"chars/{self.nome}/{self.nome}.cmd"
         texto = cmd.read_text(encoding="utf8")
         marca = "[Statedef -1]"
@@ -85,21 +112,21 @@ def main():
     roteiro = Roteiro(lutador)
     a, _ = filmar(antes, lutador, False, roteiro=roteiro)
     b, _ = filmar(depois, lutador, False, roteiro=roteiro)
-    corte = 7 if lutador == "hazaki" else 6
+    corte = {"ck": 5, "hazaki": 7}.get(lutador, 6)
     inicio = dict(zip([n for n, _, _ in roteiro.cenas], roteiro.inicios))
     for nome, cenas in [("golpes", roteiro.cenas[:corte]), ("reacoes", roteiro.cenas[corte:])]:
         frames = []
         for numero, duracao, titulo in cenas:
             t = inicio[numero]
-            for i in range(t, t+duracao+5, 2):
-                img = Image.new("RGB", (644, 312), "#171c29")
+            for i in range(t, t+duracao+5):
+                img = Image.new("RGB", (708, 380), "#171c29")
                 draw = ImageDraw.Draw(img)
-                for x, filme, label in [(0, a, "ANTES"), (324, b, "AGORA")]:
-                    img.paste(filme[i].crop((12, 0, 332, 284)), (x, 28))
+                for x, filme, label in [(0, a, "ANTES"), (356, b, "AGORA")]:
+                    img.paste(filme[i], (x, 28))
                     draw.text((x+12, 7), label + "     " + titulo, fill="white")
                 frames.append(img)
         frames[0].save(destino / f"{nome}.gif", save_all=True, append_images=frames[1:],
-                       duration=70, loop=0)
+                       duration=40, loop=0)
 
 
 if __name__ == "__main__":
