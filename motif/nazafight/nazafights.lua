@@ -279,3 +279,81 @@ hook.add("game.victory_init", "nazaFalaVitoria", function()
 	if not ok then print('nazaFalaVitoria: ' .. tostring(err)) end
 end)
 -- <<< falas_vitoria.py
+
+-- Trilha dinâmica. O CNS de cada lutador continua dono do fade e do Despertar.
+-- Os pontos de retorno são amostras a 44,1 kHz de musicas/loops.json.
+local trilhas = {
+	gbzin = {
+		combate = "musicas/sino_combate.ogg", volta = 185220,
+		critica = "musicas/sino_critica.ogg", voltaCritica = 13230,
+		vitoria = "musicas/sino_vitoria.ogg", batida = 22050,
+	},
+}
+local trilha, rodada, fase, espera, fanfarra
+local function tocar(arquivo, inicio)
+	playBgm({bgm = arquivo, volume = 100, loop = inicio and 1 or 0, loopstart = inicio or 0})
+end
+
+local function atualizarTrilha()
+	local rs = roundState()
+	if rs == 0 or rs > 2 then
+		rodada = nil
+		return
+	end
+	local nova = rodada ~= roundNo()
+	if not nova and (not trilha or fase == "chefe" or fase == "critica") then return end
+	if nova then
+		rodada, trilha, fase, espera = roundNo(), nil, nil, nil
+		if gameMode() == "demo" or gameMode() == "training" then return end
+	end
+	local perigo, chefe = false, false
+	for lado = 1, 2 do
+		if player(lado) then
+			if nova then trilha = trilha or trilhas[name():lower()] end
+			-- Nunca disputar o canal com o adversário ou com a forma permanente.
+			if var(51) ~= 0 or var(20) > 0 or var(59) == 1 or stateNo() == 2000 then
+				chefe = true
+			end
+			if life() > 0 and life() * 4 <= lifeMax() then perigo = true end
+		end
+	end
+	if not trilha then return end
+	if chefe then fase = "chefe"; return end
+	if nova then
+		tocar(trilha.combate, trilha.volta)
+		fase = "combate"
+	end
+	if rs ~= 2 or not perigo then espera = nil; return end
+	-- Encaixa no próximo pulso, com limite de espera se o áudio estiver pausado.
+	local pos = bgmVar("position") or 0
+	local resto = pos % trilha.batida
+	espera = (espera or 0) + 1
+	if resto < 1470 or resto >= trilha.batida - 735 or espera >= 31 then
+		tocar(trilha.critica, trilha.voltaCritica)
+		fase = "critica"
+	end
+end
+
+hook.add("loop", "nazaTrilha", function()
+	local antes = id()
+	atualizarTrilha()
+	if id() ~= antes then playerId(antes) end
+end)
+
+-- O motor instala a música universal depois de victory_init. Trocar só uma vez
+-- no primeiro passo da tela, sem reiniciar a vinheta durante a fala.
+hook.add("game.victory_init", "nazaPrepararVinheta", function()
+	fanfarra = nil
+	local lado, antes = getWinnerTeam(), id()
+	if (lado == 1 or lado == 2) and player(lado) then
+		local perfil = trilhas[name():lower()]
+		if perfil then fanfarra = perfil.vitoria end
+	end
+	playerId(antes)
+end)
+hook.add("game.victory", "nazaTocarVinheta", function()
+	if fanfarra then
+		tocar(fanfarra)
+		fanfarra = nil
+	end
+end)

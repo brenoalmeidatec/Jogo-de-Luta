@@ -242,5 +242,8 @@ def vitoria():
 if __name__=='__main__':
     import leve
     leve.aliviar(os.getpid())
-    tema()
+    # O arranjo antigo só deve substituir o XL mediante pedido explícito.
+    import sys
+    if '--tema-antigo' in sys.argv:
+        tema()
     vitoria()

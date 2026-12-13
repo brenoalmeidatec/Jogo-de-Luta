@@ -74,7 +74,19 @@
  "boss_gbzin_grao_pastor": {
   "arquivo": "chars/gbzin/despertar.ogg",
   "loopstart": 0,
-  "loopend": 2940000,
+  "loopend": 705600,
+  "amostras_por_segundo": 44100
+ },
+ "sino_combate": {
+  "arquivo": "motif/nazafight/musicas/sino_combate.ogg",
+  "loopstart": 185220,
+  "loopend": 1596420,
+  "amostras_por_segundo": 44100
+ },
+ "sino_critica": {
+  "arquivo": "motif/nazafight/musicas/sino_critica.ogg",
+  "loopstart": 13230,
+  "loopend": 718830,
   "amostras_por_segundo": 44100
  }
 }

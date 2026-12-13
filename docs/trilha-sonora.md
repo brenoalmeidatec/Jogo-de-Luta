@@ -1,8 +1,24 @@
-# Trilha sonora (ligada em 2026-11-14)
+# Trilha sonora
 
-As faixas escolhidas pelo Breno e as duas composições originais da #55 usam OGG no jogo. Regras do Breno: música é
-por tela e por cenário, nunca por lutador; a do Despertar substitui a do cenário; todo loop sem emenda audível; na
-transformação a do cenário baixa até sumir e só então entra a do boss (issue #33).
+## Trilha dinâmica • Sino do Juízo
+
+O perfil de Gbzin em `motif/nazafight/nazafights.lua` usa ACE-Step v1.5 XL online.
+A entrada toca uma vez e os arranjos A e B se alternam a cada oito compassos a 120 BPM.
+O arquivo de combate inclui os dois arranjos para o motor fazer a volta sem depender do tempo de cada quadro.
+Em combate, a primeira queda a 25% ou menos da vida de qualquer lado pede a faixa crítica no próximo pulso.
+Ela continua até o Despertar ou o fim do round. O código do lutador tem prioridade a partir da ativação.
+A vinheta especial toca uma vez quando Gbzin vence. A versão de 4,5 s preserva a resolução da gravação de 7,5 s.
+
+O primeiro perfil disponível entre P1 e P2 determina a trilha de combate. Sem perfil, vale a música do cenário.
+Treino e demonstração conservam o áudio normal de combate. Para adicionar outro perfil, inclua as faixas do motif,
+seus pontos de retorno em amostras e a duração da batida na tabela `trilhas`. Mantenha o Despertar na pasta do lutador.
+
+- `python -B ferramentas/sino.py caminho/Sino-do-Juizo.zip` importa os seis WAV do pacote aprovado com NumPy e FFmpeg.
+  Os OGG já estão versionados e o jogo dispensa esse pacote e qualquer gerador local.
+- `python -B ferramentas/testar_sino.py` testa os hooks em Lua 5.1 com Lupa e funções simuladas do motor.
+- `python -B ferramentas/conferir_loops.py` mede as emendas dos arquivos de distribuição.
+- A validação no motor deve incluir o primeiro round, uma transformação do adversário, a passagem entre rounds
+  com a forma permanente e a tela de vitória dos dois lados.
 
 ## Onde cada uma toca
 
@@ -20,7 +36,10 @@ transformação a do cenário baixa até sumir e só então entra a do boss (iss
 | boss_raiclaven_cientista | `chars/raiclaven/despertar.ogg` | Despertar | 54,2 → 161,0 |
 | boss_hazak_diabo_loiro | `chars/hazaki/despertar.ogg` | Despertar | 94,6 → 194,2 |
 | cenario_katiara | `stages/musicas/katiara.ogg` | cenário | 27,9 → 137,6 |
-| Grão-Pastor | `chars/gbzin/despertar.ogg` | Despertar | 0 → 66,67 |
+| Grão-Pastor | `chars/gbzin/despertar.ogg` | Despertar | 0 → 16 |
+| Sino • entrada e combate | `motif/nazafight/musicas/sino_combate.ogg` | Gbzin | 4,2 → 36,2 |
+| Sino • vida crítica | `motif/nazafight/musicas/sino_critica.ogg` | Gbzin | 0,3 → 16,3 |
+| Sino • vitória | `motif/nazafight/musicas/sino_vitoria.ogg` | Gbzin vence | uma vez, 4,5 s |
 | Vitória | `motif/nazafight/musicas/vitoria.ogg` | tela de vitória | toca uma vez, 4,8 s |
 
 Os arquivos ficam em `chars/`, `motif/` e `stages/` porque o launcher só baixa essas pastas.
@@ -40,8 +59,7 @@ Os arquivos ficam em `chars/`, `motif/` e `stages/` porque o launcher só baixa 
   endiabrado pela seleção), `ModifyBGM` baixa a música do cenário a cada tique por 45 tiques (0,75 s); no fim,
   `PlayBGM` toca `despertar.ogg` da pasta do lutador com o `loopstart`. Quando o Despertar acaba, `PlayBGM source =
   "stagedef."` (prefixo vazio do `[Music]` do cenário) volta a do cenário, a não ser que o oponente esteja desperto.
-  `var(51)` = estado da música (0, 2 baixando, 1 boss), `var(52)` = tiques do fade. O round seguinte já começa com a
-  do cenário (o motor troca sozinho).
+  `var(51)` = estado da música (0, 2 baixando, 1 boss), `var(52)` = tiques do fade. A forma permanente mantém a prioridade da música do chefe nos rounds seguintes.
 
 ## Testes
 
@@ -60,7 +78,7 @@ Os arquivos ficam em `chars/`, `motif/` e `stages/` porque o launcher só baixa 
 
 ## Composições instrumentais da #55
 
-Execute `python -B ferramentas/compor_trilha.py` na raiz com NumPy, SciPy e FFmpeg com libvorbis.
+Para recriar também o tema antigo e substituir o Despertar XL, execute `python -B ferramentas/compor_trilha.py --tema-antigo` na raiz com NumPy, SciPy e FFmpeg com libvorbis.
 O gerador sintetiza os instrumentos e renderiza os dois OGG fora do jogo. O tema em ré menor
 tem 40 compassos a 144 BPM. A reverberação e as notas finais continuam no início do arquivo.
 A vinheta universal retoma a frase em ré maior a 150 BPM e termina antes dos 300 tiques da tela.
