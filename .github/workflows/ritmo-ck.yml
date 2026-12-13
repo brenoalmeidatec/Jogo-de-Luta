@@ -1,0 +1,71 @@
+name: Ritmo do CK
+on:
+  push:
+    branches: [codex/ck-ritmo, codex/ck-eixos]
+permissions:
+  contents: read
+jobs:
+  luta:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            chars/ck
+            chars/hazaki
+            ferramentas/robo
+            motif/nazafight
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y xvfb xauth libgl1-mesa-dri libopenal1 libglfw3 libasound2 libdecor-0-0
+      - run: python3 ferramentas/vantagem.py ck --estados 200,210,215,230,240,245,400,410,430,440,260 --json resultado/medida.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vantagem
+          path: resultado/
+      - run: python3 ferramentas/testar_pengaro.py --linux --lutador ck
+  previa:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            chars/ck
+            chars/hazaki
+            ferramentas/robo
+            motif/nazafight
+      - uses: actions/checkout@v4
+        with:
+          ref: 490c7311a3f56a8d6b2edb56ea11997a976cbe5e
+          path: antes
+          sparse-checkout: |
+            chars/ck
+            chars/hazaki
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y xvfb xauth xdotool libgl1-mesa-dri libopenal1 libglfw3 libasound2 libdecor-0-0
+          python3 -m pip install pillow
+      - run: xvfb-run -a -s '-screen 0 1280x720x24' python3 ferramentas/filmar_ritmo_ck.py antes/chars chars previa
+      - uses: actions/upload-artifact@v4
+        with:
+          name: previa-ck
+          path: previa/
+  anatomia:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            chars/ck
+            ferramentas
+            sprites/ck/pecas
+            sprites/ck_e/pecas
+            sprites/ck/pecas_e
+      - run: python3 -m pip install pillow 'numpy<2' opencv-python-headless==4.10.0.84 scikit-image
+      - run: python3 ferramentas/testar_eixos_ck.py
+      - run: python3 ferramentas/regua_corpo.py ck
+      - run: python3 ferramentas/regua_sff.py ck
+      - run: python3 ferramentas/modelo_personagem.py ck
